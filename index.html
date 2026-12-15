@@ -12,327 +12,448 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>ვარჯიშის და კვების გეგმა</title>
-<meta name="claude:search" content="A light, compact phone workout and nutrition tracker in Georgian, styled like Hevy or Strong. Today screen with week strip, start button, pulse, water and weight chart; per-set weight, reps and ticks with a large rest timer; meal timeline, progress chart and safety rules behind an iOS bottom tab bar.">
+<meta name="claude:search" content="A light phone gym and meal tracker in Georgian. Each weekday shows its workout in order with line-drawn exercise figures, preset weights, sets, reps, rest gaps, a session stopwatch with start time and custom exercise entries. The food tab shows hourly plates of food pictures to tick as eaten, extra foods with calories, a water counter, and optional sync to a Google Sheet.">
 <style>
 :root,:root[data-theme]{color-scheme:light;--bg:#f2f2f7;--card:#fff;--ink:#111318;--mut:#6b6f78;--line:#e5e5ea;--acc:#ff5a1f;--blue:#0a84ff;--ok:#30b158;--soft:#fff1ea}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
-input{-webkit-user-select:text;user-select:text}
-h1{font-size:26px;font-weight:800;line-height:1.1;margin:12px 2px 8px}h2{font-size:13px;font-weight:700;color:var(--mut);margin:16px 4px 6px}h3{font-size:15px;margin:0;line-height:1.25}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+input,select{-webkit-user-select:text;user-select:text;font:inherit;font-size:16px;color:inherit}
+h1{font-size:26px;font-weight:800;line-height:1.1;margin:0}h3{font-size:16px;margin:0;line-height:1.2}
 .wrap{max-width:600px;margin:0 auto;padding:0 12px}
-button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card{background:var(--card);border-radius:16px;padding:12px;margin:8px 0}
 .mut{color:var(--mut);font-size:12px}
-.cta{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px}
 section{display:none}section.on{display:block}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.g2 .card{margin:0}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.st{background:var(--card);border-radius:14px;padding:10px}.st b{display:block;font-size:20px;line-height:1.2}
-details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
-ul{padding-left:18px;margin:4px 0}li{margin:3px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 10px}
+.cloud{font-size:12px;font-weight:700;color:var(--mut);background:var(--card);border-radius:99px;padding:5px 10px}
+.cloud.ok{color:var(--ok)}.cloud.wait{color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:16px;padding:6px}
+.days button{padding:6px 0 7px;border-radius:11px;font-size:11px;color:var(--mut);text-align:center}
+.days b{display:block;font-size:16px;color:var(--ink);margin-top:1px}
+.days .tdy{color:var(--acc)}.days .on{background:var(--ink);color:#fff}.days .on b{color:#fff}
+.addb{display:block;width:100%;min-height:48px;border-radius:14px;border:2px dashed #cfd0d6;color:var(--mut);font-weight:700;margin:8px 0}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:600px;margin:0 auto;border-radius:20px 20px 0 0;padding:14px 12px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheet .x{width:36px;height:36px;border-radius:50%;background:#e3e3e8;font-size:16px}
+.fld{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fld label{font-size:11px;font-weight:700;color:var(--mut)}.fld .w3{grid-column:span 3}
+.fld input{width:100%;height:44px;border:0;border-radius:12px;background:#fff;padding:0 10px;margin-top:3px}
+.save{width:100%;min-height:50px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:flex-end}
-.date{font-size:12px;font-weight:700;color:var(--acc);margin-top:12px}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px}
-.strip div{text-align:center;padding:6px 0;border-radius:10px;font-size:11px;color:var(--mut)}
-.strip b{display:block;font-size:15px;color:var(--ink)}.strip .g b{color:var(--acc)}.strip .dn b{color:var(--ok)}
-.strip .now{background:var(--ink);color:#fff}.strip .now b{color:#fff}
-.hero{display:flex;gap:12px;align-items:center}
-.hero .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:24px;font-weight:800}
-.hero h3{font-size:17px}.go{margin-top:10px}
-.ctr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
-.ctr button{width:44px;height:44px;border-radius:12px;background:var(--bg);font-size:22px;font-weight:700}
-.ctr b{font-size:24px}
-.pin{width:100%;height:44px;border:0;border-radius:12px;background:var(--bg);text-align:center;font-size:20px;font-weight:700;margin-top:6px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle;background:var(--line)}
-.ring{position:relative;width:44px;height:44px}.ring svg{width:44px;height:44px;transform:rotate(-90deg)}
-.spark{width:100%;height:70px;display:block}
+.head{display:flex;align-items:center;gap:12px}
+.head .ic{flex:none;width:50px;height:50px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:22px;font-weight:800}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.times div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}.times b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.ex{position:relative;margin:0}
+.ex .t{display:flex;gap:10px;align-items:center}
+.ex .fig{flex:none;width:92px;height:70px;background:var(--bg);border-radius:12px}
+.ex .fig svg{width:100%;height:100%;display:block}
+.ex .no{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ex .tm{font-size:11px;color:var(--mut)}
+.ex .mus{display:inline-block;font-size:11px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:6px;padding:1px 6px;margin-top:4px}
+.ex .how{font-size:12px;color:var(--mut);margin:8px 0 0}
+.rx{display:flex;align-items:center;gap:8px;margin:10px 0 8px}
+.rx .kg{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:4px}
+.rx .kg button{width:40px;height:40px;border-radius:10px;background:#fff;font-size:20px;font-weight:700}
+.rx .kg b{font-size:22px}.rx .kg small{font-size:13px;color:var(--mut);font-weight:600}
+.rx .pr{flex:none;text-align:center;background:var(--bg);border-radius:12px;padding:6px 10px;min-width:74px}
+.rx .pr b{display:block;font-size:20px}.rx .pr span{font-size:11px;color:var(--mut)}
+.up{position:absolute;top:10px;right:12px;font-size:11px;font-weight:700;color:var(--ok);background:#e9f8ee;border-radius:6px;padding:1px 6px}
+.sets{display:flex;gap:8px}
+.sets button{flex:1;height:50px;border-radius:12px;background:var(--bg);font-weight:800;font-size:16px;color:var(--mut)}
+.sets button.ok{background:var(--ok);color:#fff}
+.ex.cur{box-shadow:0 0 0 2px var(--acc)}
+.ex.dn .no{background:var(--ok)}.ex.dn .rx,.ex.dn .how{display:none}.ex.dn{opacity:.6}
+.gap{display:flex;align-items:center;gap:8px;margin:4px 10px;font-size:12px;color:var(--mut);font-weight:600}
+.gap:before,.gap:after{content:"";flex:1;border-top:2px dotted #c7c7cc}
+.cx{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cx:last-child{border:0}
+.cx .d{flex:1}.cx small{display:block;color:var(--mut);font-size:12px}.cx .x{color:var(--mut);width:36px;height:36px}
+.rest{text-align:center;padding:22px 12px}.rest .big{font-size:52px}
+.hl{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.hl:last-child{border:0}
+.hl .bd{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+.acc>summary{display:flex;justify-content:space-between;font-weight:700;min-height:28px;align-items:center}
+.acc>summary:after{content:"›";color:var(--mut);font-size:20px}.acc[open]>summary:after{transform:rotate(90deg)}
 </style>
-<section id="today"><div class="wrap">
-<div class="top"><div><div class="date" id="tdate"></div><h1>დღეს</h1></div><span class="mut" id="nextlbl" style="margin-bottom:10px"></span></div>
-<div class="card strip" id="strip"></div>
-<div class="card"><div class="hero" id="hero"></div><button class="cta go" id="gobtn"></button></div>
-<div class="g2">
-<div class="card"><div class="mut">დილის პულსი</div><input id="pulse" class="pin" type="number" inputmode="numeric" placeholder="—"><div class="mut" style="margin-top:6px"><span class="dot" id="pdot"></span><span id="pmsg"></span></div></div>
-<div class="card"><div class="mut">წყალი · მიზანი 3 ლ</div><div class="ctr"><button id="wm" aria-label="ნაკლები">−</button><b id="wl">0</b><button id="wp" aria-label="ჭიქის დამატება">+</button></div><div class="bar" style="margin-top:8px"><i id="wbar" style="background:var(--blue)"></i></div></div>
-</div>
-<div class="card"><div class="top"><span class="mut">წონა, კგ</span><b id="wnow"></b></div><svg class="spark" id="spark"></svg></div>
-<div class="g3" id="stats"></div>
-</div></section>
-
 <style>
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#e3e3e8;border-radius:12px;padding:3px}
-.seg button{min-height:40px;border-radius:10px;font-weight:700;font-size:15px}
-.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
-.ex .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ex .sub{font-size:12px;color:var(--mut);margin:1px 0 6px}
-.ex .i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--blue);font-weight:800;font-size:15px}
-.ex.dn h3{color:var(--ok)}
-.sx{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:6px;align-items:center;padding:3px 0}
-.sx.h{font-size:11px;color:var(--mut);text-align:center;padding:0}
-.sx .k{font-weight:700;text-align:center;color:var(--mut);font-size:13px}
-.sx .pv{font-size:13px;color:var(--mut);text-align:center}
-.sx input{width:100%;height:44px;border:0;border-radius:10px;background:var(--bg);text-align:center;font-weight:600}
-.sx .ck{width:52px;height:44px;border-radius:10px;background:var(--bg);font-size:20px;color:#b9bac0}
-.sx.ok .ck{background:var(--ok);color:#fff}.sx.ok input{background:#e9f8ee}
-.one{width:100%;min-height:48px;border-radius:12px;background:var(--bg);font-weight:700}
-.one.on{background:var(--ok);color:#fff}
-.tip{display:none;margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:13px}
-.tip.on{display:block}.tip a{color:var(--blue);font-weight:700;text-decoration:none}
+.lang{display:flex;background:var(--card);border-radius:99px;padding:3px}
+.lang button{min-width:36px;height:30px;border-radius:99px;font-size:12px;font-weight:800;color:var(--mut)}
+.lang button.on{background:var(--ink);color:#fff}
+.tr{display:flex;gap:6px;align-items:center}
+.figs{display:flex;align-items:center;gap:4px;margin-top:8px}
+.figs .f{flex:1;background:var(--bg);border-radius:12px;height:70px}
+.figs .f svg{width:100%;height:100%;display:block}
+.figs .j{flex:none;font-size:11px;font-weight:800;color:var(--mut)}
+.figs .j.or{color:var(--acc)}
 </style>
 <section id="workout"><div class="wrap">
-<div class="top"><h1>ვარჯიში</h1><span class="mut" id="lastw" style="margin-bottom:10px"></span></div>
-<div class="seg" id="seg"></div>
-<div class="card" style="padding:10px 12px"><div class="top"><span class="mut" id="wsub"></span><b id="cnt" style="font-size:13px"></b></div><div class="bar" style="margin-top:6px"><i id="prog"></i></div></div>
-<div id="exs"></div>
-<button class="cta" id="fin" style="margin:12px 0 6px">დასრულება</button>
-<p class="mut" style="margin:0 4px">ყველა სეტი ზედა ზღვრით = შემდეგ ჯერზე +2.5–5 კგ</p>
+<div class="top"><h1 data-i="workout"></h1><div class="tr"><div class="lang" id="lang1"></div><button class="cloud" id="cloud1" data-sync>☁</button></div></div>
+<div class="days" id="wdays"></div>
+<div id="wbody"></div>
+<div class="card" id="cxbox"></div>
+<button class="addb" id="addx" data-i="addEx"></button>
+<details class="card acc" id="histbox"><summary data-i="history"></summary><div id="hist"></div></details>
+
 </div></section>
 
 <style>
-.ml{display:block;border-bottom:1px solid var(--line);padding:8px 0}.ml:last-child{border:0}
-.ml summary{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:36px}
-.ml .tm{font-weight:800;color:var(--acc);font-size:14px}.ml .kc{font-size:12px;color:var(--mut);text-align:right}
-.ml ol{margin:6px 0 2px 56px;padding-left:16px;font-size:13px}
-.plate{display:flex;gap:12px;align-items:center}
-.plate i{flex:none;width:72px;height:72px;border-radius:50%;background:conic-gradient(#34c759 0 50%,var(--acc) 50% 75%,#ffcc00 75%)}
-.plate div{font-size:13px;line-height:1.7}.plate span{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-.acc summary{display:flex;justify-content:space-between;font-weight:700;min-height:28px;align-items:center}
-.acc summary:after{content:"›";color:var(--mut);font-size:20px;transition:transform .2s}.acc[open] summary:after{transform:rotate(90deg)}
-.acc ul,.acc .sw{font-size:13px}
-.sw{padding:6px 0;border-bottom:1px solid var(--line)}.sw:last-child{border:0}.sw s{color:var(--mut);display:block}.sw b{color:var(--ok);font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.sum div{background:var(--card);border-radius:14px;padding:10px;text-align:center}.sum b{display:block;font-size:20px}
+.sum small{font-size:11px;color:var(--mut)}
+.ml{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;margin-bottom:10px}
+.ml .h{padding-top:12px;text-align:right}.ml .h b{display:block;font-size:16px}.ml .h span{font-size:11px;color:var(--mut)}
+.ml.now .card{box-shadow:0 0 0 2px var(--acc)}.ml .card{margin:0}
+.mh{display:flex;justify-content:space-between;align-items:center}
+.mh .kc{font-size:12px;color:var(--mut);font-weight:700}
+.mh .all{font-size:12px;font-weight:700;color:var(--blue);min-height:32px;padding:0 4px}
+.plate{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:6px}
+.fd{position:relative;background:var(--bg);border-radius:14px;padding:8px 4px 6px;text-align:center;border:2px solid transparent}
+.fd i{display:block;font-style:normal;font-size:38px;line-height:1.1}
+.fd span{display:block;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.2}.fd b{font-size:12px;color:var(--ink)}
+.fd.ok{border-color:var(--ok);background:#e9f8ee}
+.fd.ok:after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800;line-height:20px}
+.fd .rm{position:absolute;top:2px;left:4px;color:var(--mut);font-size:14px;width:24px;height:24px}
+.water{display:flex;align-items:center;gap:10px}
+.water .gl{flex:1;display:flex;flex-wrap:wrap;gap:3px;font-size:22px}
+.water .gl span{opacity:.22}.water .gl span.on{opacity:1}
+.water button{flex:none;width:48px;height:48px;border-radius:14px;background:var(--bg);font-size:22px;font-weight:700}
+.water button.p{background:var(--blue);color:#fff}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.cat button{background:#fff;border-radius:14px;padding:8px 4px;text-align:center}
+.cat i{display:block;font-style:normal;font-size:32px}.cat span{display:block;font-size:11px;line-height:1.2;margin-top:2px}.cat small{color:var(--mut);font-size:11px}
 </style>
+
 <section id="food"><div class="wrap">
-<h1>კვება</h1>
-<div class="g3"><div class="st"><span class="mut">კალორია</span><b>~2200</b></div><div class="st"><span class="mut">ცილა</span><b>125 გ</b></div><div class="st"><span class="mut">წყალი</span><b>3 ლ</b></div></div>
-<div class="card plate"><i></i><div><span style="background:#34c759"></span>½ ბოსტნეული<br><span style="background:var(--acc)"></span>¼ ცილა<br><span style="background:#ffcc00"></span>¼ ნახშირწყალი</div></div>
-<div class="card" id="meals"></div>
-<details class="card acc"><summary>რა შევცვალოთ</summary><div id="swaps"></div></details>
-<details class="card acc"><summary>მნიშვნელოვანი</summary><ul><li>ყავა საუზმის შემდეგ, 15:00-მდე</li><li>ვახშამი დაძინებამდე 3 სთ-ით ადრე</li><li>ბოჭკო თანდათან, რაც აბერავს ჩაინიშნე</li><li>მარილი ზომიერად, რძის პროდუქტი არ შეამცირო</li><li>ალკოჰოლი არა</li><li>თაფლი, ტკბილეული, წვენი იშვიათად</li></ul></details>
-<p class="mut" style="margin:4px">ციფრები InBody-ის შემდეგ დაზუსტდება</p>
+<div class="top"><h1 data-i="food"></h1><div class="tr"><div class="lang" id="lang2"></div><button class="cloud" id="cloud2" data-sync>☁</button></div></div>
+<div class="days" id="fdays"></div>
+<div class="sum" id="fsum"></div>
+<div class="card water"><div style="flex:1"><div class="mut" id="wlbl"></div><div class="gl" id="wgl"></div></div><button id="wm" aria-label="−">−</button><button class="p" id="wp" aria-label="+">+</button></div>
+<div id="meals" style="margin-top:8px"></div>
+<div class="ml"><div class="h"><b>+</b><span data-i="extraS"></span></div><div class="card"><div class="mh"><h3 data-i="extraT"></h3><span class="kc" id="exk"></span></div><div class="plate" id="extras"></div><button class="addb" id="addf" style="margin-bottom:0" data-i="addFood"></button></div></div>
 </div></section>
 
-<style>
-.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.form label{font-size:11px;font-weight:600;color:var(--mut)}
-.form input{width:100%;height:42px;padding:0 6px;border:0;border-radius:10px;background:var(--bg);margin-top:2px;color:var(--ink);text-align:center}
-.form .w2{grid-column:span 3}
-.add{width:100%;min-height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;margin-top:8px}
-.li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.li:last-child{border:0}
-.li .d{flex:1}.li small{display:block;color:var(--mut);font-size:12px}
-.li .x{color:var(--mut);min-width:36px;min-height:36px}
-.badge{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:14px}
-.tg{display:flex;gap:6px;margin-bottom:4px}.tg button{min-height:32px;padding:0 12px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:600}.tg button.on{background:var(--ink);color:#fff}
-.chart{width:100%;height:150px;display:block}
-</style>
-<section id="progress"><div class="wrap">
-<h1>პროგრესი</h1>
-<div class="g3" id="big"></div>
-<div class="card"><div class="tg" id="ctg"><button class="on" data-k="w">წონა</button><button data-k="wa">წელი</button><button data-k="f">ცხიმი %</button></div><svg class="chart" id="chart"></svg></div>
-<details class="card acc" id="addbox"><summary>+ ახალი გაზომვა</summary>
-<div class="form">
-<label class="w2">თარიღი<input id="fd" type="date"></label>
-<label>წონა<input id="fw" type="number" step="0.1" inputmode="decimal"></label>
-<label>წელი სმ<input id="fwa" type="number" step="0.5" inputmode="decimal"></label>
-<label>პულსი<input id="fp" type="number" inputmode="numeric"></label>
-<label>ცხიმი %<input id="ff" type="number" step="0.1" inputmode="decimal"></label>
-<label>კუნთი კგ<input id="fm" type="number" step="0.1" inputmode="decimal"></label>
-<label>ვისცერ.<input id="fv" type="number" inputmode="numeric"></label>
-</div><button class="add" id="addm">შენახვა</button></details>
-<details class="card acc"><summary>გაზომვები</summary><div id="mrows"></div></details>
-<details class="card acc" open><summary>ვარჯიშები</summary><div id="hist"></div></details>
-</div></section>
+<div class="sheet" id="shx"><div class="in"><div class="hd"><h3 data-i="myEx"></h3><button class="x" data-close>✕</button></div>
+<div class="fld"><label class="w3"><span data-i="name"></span><input id="xn" list="xlist" data-ip="exPh"></label>
+<label><span data-i="kg"></span><input id="xk" type="number" step="0.5" inputmode="decimal"></label><label><span data-i="setsL"></span><input id="xs" type="number" inputmode="numeric"></label><label><span data-i="reps"></span><input id="xr" type="number" inputmode="numeric"></label>
+<label class="w3"><span data-i="orMin"></span><input id="xm" type="number" inputmode="numeric"></label></div>
+<datalist id="xlist"></datalist><button class="save" id="xsave" data-i="add"></button></div></div>
+
+<div class="sheet" id="shf"><div class="in"><div class="hd"><h3 data-i="whatAte"></h3><button class="x" data-close>✕</button></div>
+<div class="cat" id="fcat"></div>
+<div class="fld" style="margin-top:12px"><label class="w3"><span data-i="otherFood"></span><input id="fn" data-ip="name"></label><label><span data-i="kcal"></span><input id="fk" type="number" inputmode="numeric"></label><label class="w3" style="grid-column:span 2"><span data-i="amount"></span><input id="fa" data-ip="amtPh"></label></div>
+<button class="save" id="fsave" data-i="add"></button></div></div>
 
 <style>
-.alert{background:var(--acc);color:#fff;font-size:13px}.alert b{font-size:14px}
-.ok li::marker{content:"✓  ";color:var(--ok)}.no li::marker{content:"✕  ";color:var(--acc)}
-.chk label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.chk label:last-child{border:0}
-.chk input{width:22px;height:22px;flex:none;accent-color:var(--ok)}
-</style>
-<section id="rules"><div class="wrap">
-<h1>წესები</h1>
-<div class="card alert"><b>გაჩერდი და ექიმს დაუკავშირდი:</b><br>გულმკერდის ტკივილი · ძლიერი ან არარიტმული გულისცემა · თავბრუსხვევა · ჰაერის უკმარისობა · წელის ტკივილი ფეხში ან დაბუჟება</div>
-<details class="card acc ok" open><summary>ყოველთვის</summary><ul><li>ჭამიდან 2 სთ-ის შემდეგ</li><li>ამოსუნთქვა ძალისხმევაზე</li><li>წელი სწორად</li><li>ანაპრილინის დღეს მსუბუქად</li><li>დატვირთვა 7/10</li></ul></details>
-<details class="card acc no"><summary>ახლა არ გააკეთო</summary><ul><li>მძიმე squat, deadlift</li><li>მძიმე წნევა ზემოთ ფეხზე დგომით</li><li>Crunch, sit-up, ფეხის აწევა</li><li>Burpee, ხტომები, სპრინტი</li><li>HIIT, ბოქსი, crossfit</li></ul></details>
-<details class="card acc ok"><summary>ჯგუფური სესიები</summary><ul><li>იოგა, თავდაყირა პოზების გარეშე</li><li>Stretch & restore, Pilates</li><li>Body sculpt, TRX მსუბუქად</li></ul></details>
-<details class="card acc"><summary>ექიმთან</summary><div class="chk" id="docs"></div></details>
-<details class="card acc" id="settings"><summary>პარამეტრები</summary>
-<div class="li"><div class="d">კვირის განრიგი<small>სავარჯიშო დღეები</small></div></div>
-<div class="tg" id="days" style="flex-wrap:wrap"></div>
-<p class="mut">სხვა დღეები: დასვენება, სიარული ან იოგა</p></details>
-<p class="mut" style="margin:4px">ზოგადი გეგმაა და ექიმის რჩევას არ ცვლის</p>
-</div></section>
-
-<style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(249,249,251,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 5px;color:#8e8e93;text-decoration:none;font-size:10px;font-weight:600;min-height:52px}
-.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(249,249,251,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 5px;color:#8e8e93;text-decoration:none;font-size:11px;font-weight:700;min-height:52px}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a.on{color:var(--acc)}
-.timer{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:8;max-width:580px;margin:0 auto;background:var(--ink);color:#fff;border-radius:20px;padding:10px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.timer.on{display:flex}.timer.done{background:var(--ok)}
-.timer .rg{flex:none;position:relative;width:56px;height:56px}.timer .rg svg{width:56px;height:56px;transform:rotate(-90deg)}
-.timer .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
-.timer .lb{flex:1;font-size:13px;opacity:.8}
-.timer button{min-height:44px;min-width:48px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+.sw{position:fixed;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:8;max-width:580px;margin:0 auto;display:none;gap:8px}
+.sw.on{display:flex}
+.sw .clk{flex:1;background:var(--ink);color:#fff;border-radius:18px;padding:8px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.sw .clk b{font-size:26px;font-variant-numeric:tabular-nums}
+.sw .clk span{font-size:11px;opacity:.75;line-height:1.2}
+.sw .clk.rest{background:var(--blue)}.sw .clk.go{background:var(--ok)}
+.sw .clk .rb{margin-left:auto;display:flex;gap:6px}
+.sw .clk .rb button{min-width:44px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px}
+.sw .act{flex:none;width:92px;border-radius:18px;font-weight:800;font-size:15px;color:#fff;background:var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sw .act.stop{background:#ff3b30}
 </style>
-<div class="timer" id="timer"><div class="rg"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle id="tc" cx="28" cy="28" r="24" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><b id="tv">0:00</b></div><span class="lb" id="tlb">დასვენება</span><button data-a="-15">−15</button><button data-a="15">+15</button><button id="tstop" aria-label="დახურვა">✕</button></div>
+
+<div class="sw" id="sw"><div class="clk" id="clk"><div><span id="clbl"></span><br><b id="ctime">0:00</b></div><div class="rb" id="rb"></div></div><button class="act" id="act"></button></div>
 <nav class="tabs"><div class="wrap">
-<a href="#today" data-t="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>დღეს</a>
-<a href="#workout" data-t="workout"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>ვარჯიში</a>
-<a href="#food" data-t="food"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.5 5.5"/></svg>კვება</a>
-<a href="#progress" data-t="progress"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9M4 4v16h16"/></svg>პროგრესი</a>
-<a href="#rules" data-t="rules"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>წესები</a>
+<a href="#workout" data-t="workout"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span data-i="workout"></span></a>
+<a href="#food" data-t="food"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.5 5.5"/></svg><span data-i="food"></span></a>
 </div></nav>
 
 <script>
 {
-const S={get(k,d){try{const v=localStorage.getItem('pl_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pl_'+k,JSON.stringify(v))}catch(e){}}};
+const S={get(k,d){try{const v=localStorage.getItem('v4_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('v4_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
-const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' proper form');
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 const $=id=>document.getElementById(id);
+const wdNow=()=>(new Date().getDay()+6)%7;
+const dateOf=i=>{const d=new Date();d.setDate(d.getDate()-wdNow()+i);return iso(d)};
 
-const warm={id:'warm',n:'გახურება',en:'ველოსიპედი 5 წთ + მობილობა',s:1,r:'1 წრე',c:['ველოსიპედი 5 წთ','კატა-ძროხა ×8','მენჯის აწევა ×10','Bird dog ×6 მხარე'],q:'cat cow bird dog warm up'};
-const W={
-A:{t:'ფეხები · მკერდი · ზურგი',ex:[warm,
-{id:'lp',n:'ფეხის პრესი',en:'Leg press',s:3,r:'10–12',rest:90,c:['მენჯი სავარძელს არ მოსწყდეს','მუხლები თითებისკენ'],q:'leg press'},
-{id:'cp',n:'მკერდის პრესი',en:'Machine chest press',s:3,r:'8–12',rest:90,c:['ბეჭები ერთად, დაბლა','იდაყვები ბოლომდე არა'],q:'machine chest press'},
-{id:'sr',n:'ბლოკის მიზიდვა',en:'Seated cable row',s:3,r:'10–12',rest:90,c:['ტანი სწორად','ბეჭები ერთად'],q:'seated cable row'},
-{id:'ht',n:'მენჯის აწევა',en:'Hip thrust',s:3,r:'10–12',rest:90,c:['ზემოთ 1 წმ','წელი არ გადაზნიქო'],q:'hip thrust machine'},
-{id:'lr',n:'ჰანტელები გვერდზე',en:'Lateral raise',s:2,r:'12–15',rest:60,c:['მსუბუქად, მხრის დონემდე'],q:'dumbbell lateral raise'},
-{id:'pp',n:'პალოფის წნევა',en:'Pallof press',s:3,r:'10/მხ',rest:60,c:['ტანი არ მოატრიალო'],q:'pallof press'},
-{id:'wa',n:'დახრილი ბილიკი',en:'Incline walk',s:1,r:'12–15 წთ',c:['6–10%, 5–5.5 კმ/სთ'],q:'incline treadmill walk'}]},
-B:{t:'ზურგი · მხრები · ფეხის უკანა',ex:[warm,
-{id:'gs',n:'ჩაჯდომა სკამზე',en:'Goblet box squat',s:3,r:'10',rest:90,c:['ჰანტელი მკერდთან','მკერდი მაღლა'],q:'goblet box squat'},
-{id:'pd',n:'ზედა ბლოკი',en:'Lat pulldown',s:3,r:'10–12',rest:90,c:['მკერდისკენ','ნუ აქანდები'],q:'lat pulldown'},
-{id:'ip',n:'წნევა დახრილ სკამზე',en:'Incline DB press',s:3,r:'8–12',rest:90,c:['სკამი 30°'],q:'incline dumbbell press'},
-{id:'lc',n:'ფეხის მოხრა',en:'Seated leg curl',s:3,r:'10–12',rest:75,c:['ნელა დააბრუნე'],q:'seated leg curl'},
-{id:'cr',n:'მიზიდვა, მკერდი სკამზე',en:'Chest-supported row',s:3,r:'10–12',rest:90,c:['წელი დასვენებული','ზემოთ პაუზა'],q:'chest supported dumbbell row'},
-{id:'bd',n:'Bird dog',en:'Bird dog',s:3,r:'8/მხ',rest:45,c:['ბოლოში 2 წმ'],q:'bird dog exercise'},
-{id:'bk',n:'ველოტრენაჟორი',en:'Bike',s:1,r:'15 წთ',c:['ზომიერად'],q:'stationary bike setup'}]},
-C:{t:'ერთი ფეხი · მკლავები · ტანი',ex:[warm,
-{id:'ss',n:'Split squat საყრდენით',en:'Supported split squat',s:3,r:'8/ფეხი',rest:90,c:['ხელი საყრდენზე','ტანი ვერტიკალურად'],q:'supported split squat'},
-{id:'pu',n:'აზიდვა სკამიდან',en:'Incline push-up',s:3,r:'8–15',rest:75,c:['სხეული ერთ ხაზზე'],q:'incline push up'},
-{id:'or',n:'მიზიდვა ცალი ხელით',en:'One-arm DB row',s:3,r:'10/მხ',rest:75,c:['იდაყვი მენჯისკენ'],q:'one arm dumbbell row'},
-{id:'le',n:'ფეხის გაშლა',en:'Leg extension',s:2,r:'12–15',rest:60,c:['ზემოთ 1 წმ'],q:'leg extension'},
-{id:'fp',n:'Face pull',en:'Cable face pull',s:3,r:'12–15',rest:60,c:['იდაყვები მაღლა'],q:'cable face pull'},
-{id:'bc',n:'ბიცეფსი',en:'Dumbbell curl',s:2,r:'10–12',rest:60,c:['ნუ აქანდები'],q:'dumbbell curl'},
-{id:'tp',n:'ტრიცეფსი',en:'Triceps pushdown',s:2,r:'12',rest:60,c:['იდაყვები ადგილზე'],q:'triceps pushdown'},
-{id:'db',n:'Dead bug',en:'Dead bug',s:3,r:'8/მხ',rest:45,c:['წელი იატაკზე'],q:'dead bug exercise'},
-{id:'sp',n:'გვერდითი ფიცარი',en:'Side plank, knees',s:2,r:'20–30 წმ',rest:45,c:['მენჯი მაღლა'],q:'side plank from knees'},
-{id:'bk2',n:'ველოტრენაჟორი',en:'Bike',s:1,r:'12–15 წთ',c:['ზომიერად'],q:'stationary bike'}]}};
-const NX={A:'B',B:'C',C:'A'};
-const DN=['ორ','სა','ოთ','ხუ','პა','შა','კვ'];
-const MON=['იან','თებ','მარ','აპრ','მაი','ივნ','ივლ','აგვ','სექ','ოქტ','ნოე','დეკ'];
-const DOW=['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'];
-const gymDays=()=>S.get('gdays',[0,2,4]);
+// ---------- language ----------
+const LG=['ka','en','ru'];let lang=S.get('lang','ka');if(!LG.includes(lang))lang='ka';
+const li=()=>LG.indexOf(lang);
+const tx=a=>Array.isArray(a)?(a[li()]??a[0]):a;
+const L={
+workout:['ვარჯიში','Workout','Тренировка'],food:['კვება','Nutrition','Питание'],
+addEx:['+ ჩემი სავარჯიშოს დამატება','+ Add my exercise','+ Добавить своё упражнение'],history:['ისტორია','History','История'],
+key:['გასაღები','Key','Ключ'],saveSync:['შენახვა და სინქრონიზაცია','Save and sync','Сохранить и синхронизировать'],
+extraS:['დამატ.','extra','доп.'],extraT:['დამატებით შევჭამე','Extra food','Съел дополнительно'],addFood:['+ საკვების დამატება','+ Add food','+ Добавить еду'],
+myEx:['ჩემი სავარჯიშო','My exercise','Моё упражнение'],name:['დასახელება','Name','Название'],kg:['კგ','kg','кг'],setsL:['სეტი','Sets','Подходы'],reps:['გამეორება','Reps','Повторы'],
+orMin:['ან ხანგრძლივობა, წთ','or duration, min','или длительность, мин'],add:['დამატება','Add','Добавить'],exPh:['მაგ. ბოქსი, იოგა','e.g. boxing, yoga','напр. бокс, йога'],
+whatAte:['რა შეჭამე?','What did you eat?','Что вы съели?'],otherFood:['სხვა საკვები','Other food','Другая еда'],kcal:['კკალ','kcal','ккал'],amount:['რაოდენობა','Amount','Количество'],amtPh:['მაგ. 1 თეფში','e.g. 1 plate','напр. 1 тарелка'],
+restT:['დასვენების დღე','Rest day','День отдыха'],restD:['30–45 წთ ფეხით სიარული. თუ რამე გააკეთე, ქვემოთ დაამატე.','30–45 min walk. If you did anything, add it below.','Прогулка 30–45 мин. Если что-то делали, добавьте ниже.'],
+min:['წთ','min','мин'],sec:['წმ','s','с'],exN:['სავარჯიშო','exercises','упражнений'],start:['დაწყება','Started','Начало'],elapsed:['გავიდა','Elapsed','Прошло'],endE:['≈ დასრულება','≈ Finish','≈ Конец'],
+dur:['ხანგრძლივობა','duration','длительность'],bw:['საკუთარი წონა','Bodyweight','Собственный вес'],betweenSets:['წმ სეტებს შორის','s between sets','с между подходами'],side:['/მხ','/side','/стор'],
+done:['შესრულდა','Done','Готово'],gap:['წთ შესვენება · გადადი შემდეგზე','min break · move to the next','мин перерыв · переходите дальше'],
+today:['დამატებით, დღეს','Extra today','Дополнительно сегодня'],setW:['სეტი','sets','подх.'],empty:['ჯერ ცარიელია','Nothing yet','Пока пусто'],
+startedAt:['დაიწყო','Started','Начато'],pressStart:['დააჭირე დაწყებას','Press start','Нажмите старт'],rest:['დასვენება','Rest','Отдых'],brk:['შესვენება','Break','Перерыв'],go:['დროა!','Go!','Вперёд!'],
+startB:['▶ დაწყება','▶ Start','▶ Старт'],stopB:['■ დასრულება','■ Finish','■ Финиш'],
+ate:['შეჭამე','Eaten','Съедено'],plan:['გეგმა','Plan','План'],extra:['დამატებით','Extra','Доп.'],water:['წყალი','Water','Вода'],l:['ლ','L','л'],
+all:['ყველა ✓','All ✓','Всё ✓'],allDone:['✓ შევჭამე','✓ Eaten','✓ Съедено'],
+synced:['✓ სინქრონიზებულია','✓ Synced','✓ Синхронизировано'],sending:['იგზავნება…','Sending…','Отправка…'],err:['შეცდომა','Error','Ошибка'],
+offline:['ვერ დაუკავშირდა. მონაცემები შენახულია და მოგვიანებით გაიგზავნება.','No connection. Data is saved and will be sent later.','Нет связи. Данные сохранены и будут отправлены позже.'],
+plus:['+','+','+'],or:['ან','or','или']};
+const t=k=>tx(L[k]);
+const DNL=[['ორშ','სამ','ოთხ','ხუთ','პარ','შაბ','კვი'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['Пн','Вт','Ср','Чт','Пт','Сб','Вс']];
+const DN=()=>DNL[li()];
+const DNK=DNL[0];
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+['lang1','lang2'].forEach(id=>$(id).innerHTML=LG.map(x=>`<button class="${x===lang?'on':''}" data-l="${x}">${x==='ka'?'ქარ':x.toUpperCase()}</button>`).join(''))}
+['lang1','lang2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;S.set('lang',lang);applyLang();renderAll()}));
 
-function nextW(){const l=S.get('log',[]);return l.length?NX[l[l.length-1].w]:'A'}
-function renderToday(){const d=new Date(),wi=(d.getDay()+6)%7,gd=gymDays();
-$('tdate').textContent=DOW[d.getDay()]+' · '+d.getDate()+' '+MON[d.getMonth()];
-const mon=new Date(d);mon.setDate(d.getDate()-wi);const done=new Set(S.get('log',[]).map(x=>x.d));
-$('strip').innerHTML=DN.map((n,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const g=gd.includes(i),dn=done.has(iso(x));return `<div class="${i===wi?'now':''} ${g?'g':''} ${dn?'dn':''}">${n}<b>${dn?'✓':g?'●':x.getDate()}</b></div>`}).join('');
-const nw=nextW(),gym=gd.includes(wi),did=done.has(today());
-$('nextlbl').textContent='შემდეგი: '+nw;
-$('hero').innerHTML=`<span class="ic">${did?'✓':gym?nw:'☾'}</span><div><h3>${did?'დღეს შესრულდა':gym?'ვარჯიში '+nw:'აღდგენის დღე'}</h3><div class="mut">${did?'კარგი სამუშაოა!':gym?esc(W[nw].t)+' · ~55 წთ':'სიარული, იოგა ან დასვენება'}</div></div>`;
-$('gobtn').textContent=gym&&!did?'დაწყება':'ვარჯიში '+nw;$('gobtn').style.background=gym&&!did?'':'var(--ink)';
-const ws=S.get('meas',[]).filter(r=>r.w).sort((a,b)=>a.d<b.d?-1:1);
-$('wnow').textContent=ws.length?ws[ws.length-1].w:'—';spark($('spark'),ws.map(r=>+r.w));
-const l=S.get('log',[]);const wk=l.filter(x=>x.d>=iso(mon)).length;
-$('stats').innerHTML=`<div class="st"><span class="mut">კვირაში</span><b>${wk}/${gd.length}</b></div><div class="st"><span class="mut">სულ</span><b>${l.length}</b></div><div class="st"><span class="mut">სეტები</span><b>${l.reduce((a,x)=>a+(+x.n||0),0)}</b></div>`;
-renderWater();pm()}
-$('gobtn').addEventListener('click',()=>{cur=nextW();S.set('cur',cur);location.hash='workout'});
+// ---------- figures: one line style, working parts in orange ----------
+// ---------- figures: one line style, working parts in orange ----------
+const FG={
+bike:['47,16',[['49,26 41,50',0],['49,28 62,36 74,38',0],['41,50 60,46 58,68',1]],'<path d="M34 54h14M42 54l14 22M76 34l-8 42M40 78h44"/><circle cx="66" cy="66" r="9"/>'],
+walk:['56,14',[['56,24 54,48',0],['56,27 62,38 68,44',0],['56,27 50,38 46,46',0],['54,48 64,62 66,74',1],['54,48 48,62 40,72',1]],'<path d="M16 80L104 70M88 70L92 32H82"/>'],
+lp:['24,32',[['30,40 46,62',0],['34,46 44,56 52,62',0],['46,62 64,46 80,48',1]],'<path d="M20 36L44 66H62M84 32L90 62M62 66V80M28 80H96"/>'],
+cp:['40,18',[['40,28 40,56',0],['42,32 56,38 72,34',1],['40,56 60,56 60,78',0]],'<path d="M33 14V62M33 60H58M74 28V40M86 16V80M28 80H96"/>'],
+sr:['34,22',[['36,32 32,58',1],['36,34 22,44 40,50',1],['32,58 54,54 72,60',0]],'<path d="M16 62H48M76 50V68M40 50L100 56"/><circle cx="101" cy="56" r="3"/>'],
+ht:['22,38',[['32,44 56,44',0],['32,46 30,56 38,58',0],['56,44 74,46 76,80',1]],'<rect x="6" y="47" width="26" height="10" rx="2"/><circle cx="56" cy="35" r="7"/><path d="M4 82H100"/>',[56,44]],
+lr:['60,12',[['60,22 60,50',0],['60,25 44,28 30,28',1],['60,25 76,28 90,28',1],['60,50 54,66 52,82',0],['60,50 66,66 68,82',0]],'<path d="M26 24V32M34 24V32M86 24V32M94 24V32"/>'],
+pp:['50,12',[['50,22 50,50',1],['52,28 64,32 76,32',0],['50,50 44,66 42,82',0],['50,50 56,66 58,82',0]],'<path d="M76 32H104M104 12V82M30 82H110"/>'],
+gs:['52,24',[['50,34 44,58',0],['50,36 58,44 56,38',0],['44,58 64,58 60,80',1]],'<rect x="22" y="60" width="22" height="22" rx="2"/><path d="M53 32V44M59 32V44"/>'],
+pd:['50,22',[['50,32 50,58',1],['50,34 36,38 40,20',1],['50,58 68,58 68,80',0]],'<path d="M26 20H74M50 20V4M60 52H78M40 60H62M64 60V82"/>'],
+ip:['36,26',[['42,34 56,60',0],['42,36 50,34 50,16',1],['56,60 72,60 74,80',0]],'<path d="M32 28L54 64H76M44 12H56M54 64V82"/>'],
+lc:['40,16',[['40,26 40,54',0],['40,30 46,42 52,52',0],['40,54 62,54 54,72',1]],'<path d="M33 12V58M33 58H64M64 58V82"/><circle cx="57" cy="74" r="4"/>'],
+cr:['76,28',[['68,36 40,60',1],['66,40 54,44 60,58',1],['40,60 30,72 32,82',0]],'<path d="M28 74L74 38M40 66V82M62 52V82M56 60H64"/>'],
+fp:['44,14',[['44,24 44,52',0],['46,27 60,22 52,16',1],['44,52 38,68 36,82',0],['44,52 50,68 52,82',0]],'<path d="M52 16L100 18M102 6V82M24 82H110"/>'],
+bd:['26,40',[['36,46 64,46',1],['38,48 38,72',0],['36,44 20,40 8,38',1],['64,46 82,44 100,42',1],['64,48 62,72 74,72',0]],'<path d="M2 74H110"/>'],
+ss:['50,14',[['50,24 50,50',0],['50,28 40,36 34,32',0],['50,50 64,58 64,80',1],['50,50 44,68 28,74',1]],'<path d="M32 18V82M20 82H90"/>'],
+pk:['60,12',[['60,22 60,52',0],['60,26 44,28 44,14',1],['60,26 76,28 76,14',1],['60,52 54,64 54,80',0],['60,52 66,64 66,80',0]],'<path d="M40 8V20M80 8V20M52 18H68V56H52Z"/>'],
+or:['30,30',[['38,36 64,40',1],['38,38 36,54',0],['46,38 58,34 52,48',1],['64,40 58,54',0],['64,40 72,60 72,80',0]],'<rect x="20" y="54" width="46" height="7" rx="2"/><path d="M48 46V54M56 46V54M24 61V80M62 61V80"/>'],
+le:['40,14',[['40,24 40,52',0],['40,28 44,42 46,52',0],['40,52 62,52 82,46',1]],'<path d="M33 10V56M33 56H62M50 56V82"/><circle cx="84" cy="50" r="4"/>'],
+bc:['50,12',[['50,22 50,50',0],['50,25 50,40 60,30',1],['50,50 44,66 42,82',0],['50,50 56,66 58,82',0]],'<path d="M56 26H64M56 34H64"/>'],
+tp:['40,14',[['40,24 42,50',0],['42,27 46,40 58,48',1],['42,50 36,66 34,82',0],['42,50 48,66 50,82',0]],'<path d="M52 48H64M58 48L66 8M70 4V82M24 82H100"/>'],
+db:['20,70',[['30,72 60,72',1],['34,72 34,52 34,40',0],['34,72 20,62 10,56',0],['60,72 66,56 80,56',0],['60,72 80,66 98,66',1]],'<path d="M2 78H110"/>'],
+sp:['28,44',[['34,50 66,66',1],['36,52 34,70 46,70',0],['66,66 78,72 72,78',0]],'<path d="M2 78H110"/>'],
+st:['64,48',[['40,72 60,52',0],['60,54 74,62 86,70',0],['40,72 88,74',1]],'<path d="M2 78H110"/>'],
+};
 
-function spark(svg,v){const w=svg.clientWidth||300,h=svg.clientHeight||70;if(v.length<2){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" font-size="12" fill="#8e8e93">${v.length?'კიდევ ერთი გაზომვა და გრაფიკი გამოჩნდება':'გაზომვა დაამატე პროგრესში'}</text>`;return}
-const mn=Math.min(...v)-.5,mx=Math.max(...v)+.5,x=i=>8+i*(w-16)/(v.length-1),y=a=>h-8-(a-mn)/(mx-mn)*(h-16);
-const p=v.map((a,i)=>x(i).toFixed(1)+','+y(a).toFixed(1)).join(' ');
-svg.innerHTML=`<polygon points="8,${h} ${p} ${w-8},${h}" fill="#ff5a1f" opacity=".1"/><polyline points="${p}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linejoin="round"/>${v.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a)}" r="3" fill="#ff5a1f"/>`).join('')}`}
+Object.assign(FG,{
+catcow:['26,42',[['36,46 50,34 64,46',1],['38,48 38,72',0],['64,48 62,72 74,72',0]],'<path d="M2 74H110"/>'],
+bridge:['14,70',[['22,72 50,58',0],['24,74 40,76',0],['50,58 66,60 70,76',1]],'<path d="M2 78H110"/>',[50,58]],
+walk2:['50,14',[['50,24 48,48',0],['50,27 56,38 62,44',0],['50,27 44,38 40,46',0],['48,48 58,62 60,78',1],['48,48 42,62 34,74',1]],'<path d="M4 80H106M92 80V58"/><circle cx="92" cy="48" r="10"/>']});
+function fig(k){const f=FG[k];if(!f)return'';const[hx,hy]=f[0].split(',');
+return `<svg viewBox="0 0 110 86" aria-hidden="true"><g fill="none" stroke="#c7c7cc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${f[2]}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">${f[1].map(([p,h])=>`<polyline points="${p}" stroke="${h?'#ff5a1f':'#3a3d45'}"/>`).join('')}</g><circle cx="${hx}" cy="${hy}" r="6" fill="#3a3d45"/>${f[3]?`<circle cx="${f[3][0]}" cy="${f[3][1]}" r="5" fill="#ff5a1f"/>`:''}</svg>`}
 
-const pulse=$('pulse');
-function pm(){const v=+pulse.value;const[c,t]=!v?['var(--line)','ჩაწერე დილით']:v>100?['#ff3b30','მხოლოდ სიარული']:v>=90?['#ffcc00','მსუბუქი დღე']:['var(--ok)','ნორმალური დღე'];$('pdot').style.background=c;$('pmsg').textContent=t}
-const sp=S.get('pulse',{});if(sp.d===today())pulse.value=sp.v;pulse.addEventListener('input',()=>{S.set('pulse',{d:today(),v:pulse.value});pm()});
-function wn(){const w=S.get('water',{});return w.d===today()?w.n:0}
-function renderWater(){const n=wn();$('wl').textContent=(n*.25).toFixed(2).replace(/\.?0+$/,'')+' ლ';$('wbar').style.width=Math.min(100,n/12*100)+'%'}
-$('wp').addEventListener('click',()=>{S.set('water',{d:today(),n:wn()+1});renderWater()});
-$('wm').addEventListener('click',()=>{S.set('water',{d:today(),n:Math.max(0,wn()-1)});renderWater()});
+// ---------- plan (how = English on purpose) ----------
+const MU={qg:['ბარძაყი · დუნდული','Quads · Glutes','Квадрицепс · Ягодицы'],cardio:['გული · ცხიმის წვა','Cardio · Fat burn','Кардио · Жиросжигание'],full:['მთელი სხეული','Full body','Всё тело'],back:['ზურგი','Back','Спина']};
+const WU=(figs,how)=>({id:'wu',figs,join:'+',n:['გახურება','Warm-up','Разминка'],m:MU.full,how,dur:8,gap:1});
+const WALK={id:'cd',figs:['walk'],n:['დახრილი ბილიკი','Incline treadmill walk','Ходьба в горку на дорожке'],m:MU.cardio,how:'Treadmill incline 8%, speed 5.5 km/h. You should be able to talk.',dur:15};
+const BIKE={id:'cd',figs:['bike'],n:['ველოტრენაჟორი','Stationary bike','Велотренажёр'],m:MU.cardio,how:'Moderate pace, steady breathing.',dur:15};
+const P={
+A:{t:['ფეხები · მკერდი · ზურგი','Legs · Chest · Back','Ноги · Грудь · Спина'],min:70,ex:[
+WU(['bike','catcow','bridge'],'Stationary bike 5 min easy, then cat-cow stretch ×8 and glute bridge ×10.'),
+{id:'lp',figs:['lp'],n:['ფეხის პრესი','Leg press','Жим ногами'],m:MU.qg,kg:60,st:5,s:3,r:12,rest:90,how:'Keep hips and lower back on the seat. Exhale as you push.',gap:2},
+{id:'cp',figs:['cp'],n:['მკერდის პრესი','Machine chest press','Жим от груди в тренажёре'],m:['მკერდი · ტრიცეფსი','Chest · Triceps','Грудь · Трицепс'],kg:30,st:2.5,s:3,r:10,rest:90,how:'Shoulder blades back and down. Lower slowly.',gap:2},
+{id:'sr',figs:['sr'],n:['ბლოკის მიზიდვა მჯდომარე','Seated cable row','Тяга нижнего блока'],m:['ზურგი · ბიცეფსი','Back · Biceps','Спина · Бицепс'],kg:35,st:2.5,s:3,r:12,rest:90,how:'Torso upright, no swinging. Pull to your belly.',gap:2},
+{id:'ht',figs:['ht','bridge'],join:'or',n:['მენჯის აწევა','Hip thrust','Ягодичный мост'],m:['დუნდული','Glutes','Ягодицы'],kg:40,st:5,s:3,r:12,rest:90,how:'Hip thrust machine, or glute bridge on the floor with a plate. Hold 1 s at the top, don\'t arch your lower back.',gap:2},
+{id:'lr',figs:['lr'],n:['ჰანტელები გვერდზე','Dumbbell lateral raise','Махи гантелями в стороны'],m:['მხრები','Shoulders','Плечи'],kg:5,st:1,s:3,r:15,rest:60,each:1,how:'Raise to shoulder height. Slight bend in the elbows.',gap:1},
+{id:'pp',figs:['pp'],n:['პალოფის წნევა','Pallof press','Паллоф-пресс'],m:['მუცელი · წელი','Core','Кор'],kg:10,st:2.5,s:2,r:10,rest:60,side:1,how:'Cable at your side, chest height. Press out and don\'t let your torso rotate.',gap:3},
+WALK]},
+B:{t:['ზურგი · მხრები · ფეხის უკანა','Back · Shoulders · Hamstrings','Спина · Плечи · Бицепс бедра'],min:75,ex:[
+WU(['bike','bd'],'Stationary bike 5 min easy, then bird dog ×6 per side.'),
+{id:'gs',figs:['gs'],n:['ჩაჯდომა ჰანტელით სკამამდე','Goblet box squat','Гоблет-присед на скамью'],m:MU.qg,kg:16,st:2,s:3,r:10,rest:90,how:'Hold the dumbbell at your chest. Sit back to the box and stand up.',gap:2},
+{id:'pd',figs:['pd'],n:['ზედა ბლოკის მიზიდვა','Lat pulldown','Тяга верхнего блока'],m:['ზურგი (ფართო კუნთი)','Lats','Широчайшие'],kg:40,st:2.5,s:3,r:10,rest:90,how:'Pull the bar to your upper chest. Shoulders down.',gap:2},
+{id:'ip',figs:['ip'],n:['ჰანტელის წნევა, სკამი 30°','Incline dumbbell press 30°','Жим гантелей на скамье 30°'],m:['მკერდის ზედა · მხრები','Upper chest · Shoulders','Верх груди · Плечи'],kg:14,st:2,s:3,r:10,rest:90,each:1,how:'Back flat on the bench. Lower slowly.',gap:2},
+{id:'lc',figs:['lc'],n:['ფეხის მოხრა მჯდომარე','Seated leg curl','Сгибание ног сидя'],m:['ბარძაყის უკანა','Hamstrings','Бицепс бедра'],kg:30,st:2.5,s:3,r:12,rest:75,how:'Back against the pad. Return slowly.',gap:2},
+{id:'cr',figs:['cr'],n:['მიზიდვა, მკერდი სკამზე','Chest-supported dumbbell row','Тяга гантелей с упором грудью'],m:['ზურგის შუა ნაწილი','Mid back','Середина спины'],kg:14,st:2,s:3,r:12,rest:75,each:1,how:'Chest on an incline bench. Drive your elbows back.',gap:2},
+{id:'fp',figs:['fp'],n:['მიზიდვა სახისკენ','Face pull','Тяга к лицу'],m:['მხრის უკანა · პოზა','Rear delts · Posture','Задняя дельта · Осанка'],kg:15,st:2.5,s:3,r:15,rest:60,how:'Rope at eye level. Elbows high and wide.',gap:1},
+{id:'bd',figs:['bd'],n:['Bird dog','Bird dog','Bird dog'],m:['წელი · მუცელი','Lower back · Core','Поясница · Кор'],s:3,r:8,rest:45,side:1,how:'On all fours, extend opposite arm and leg. Hold 2 s.',gap:3},
+BIKE]},
+C:{t:['ფეხები · მკლავები · მუცელი','Legs · Arms · Core','Ноги · Руки · Пресс'],min:75,ex:[
+WU(['bike','catcow'],'Stationary bike 5 min easy, then cat-cow stretch ×8.'),
+{id:'ss',figs:['ss'],n:['Split squat საყრდენით','Supported split squat','Сплит-присед с опорой'],m:MU.qg,kg:8,st:2,s:3,r:8,rest:90,each:1,side:1,how:'Hold a support with one hand. Torso upright, lower the back knee slowly.',gap:2},
+{id:'pk',figs:['pk'],n:['მკერდის ტრენაჟორი','Pec deck','Бабочка (Pec deck)'],m:['მკერდი','Chest','Грудь'],kg:25,st:2.5,s:3,r:12,rest:75,how:'Slight bend in the elbows. Open slowly.',gap:2},
+{id:'or',figs:['or'],n:['მიზიდვა ცალი ხელით','One-arm dumbbell row','Тяга гантели одной рукой'],m:MU.back,kg:18,st:2,s:3,r:10,rest:75,side:1,how:'Hand and knee on the bench. Pull your elbow toward your hip.',gap:2},
+{id:'le',figs:['le'],n:['ფეხის გაშლა','Leg extension','Разгибание ног'],m:['ბარძაყის წინა','Quads','Квадрицепс'],kg:30,st:2.5,s:3,r:12,rest:60,how:'Hold 1 s at the top.',gap:1},
+{id:'bc',figs:['bc'],n:['ბიცეფსი ჰანტელით','Dumbbell curl','Подъём гантелей на бицепс'],m:['ბიცეფსი','Biceps','Бицепс'],kg:10,st:1,s:3,r:12,rest:60,each:1,how:'Elbows by your sides, no swinging.',gap:1},
+{id:'tp',figs:['tp'],n:['ტრიცეფსი ბლოკზე','Triceps pushdown','Разгибание на трицепс'],m:['ტრიცეფსი','Triceps','Трицепс'],kg:20,st:2.5,s:3,r:12,rest:60,how:'Elbows fixed. Fully extend.',gap:2},
+{id:'db',figs:['db'],n:['Dead bug','Dead bug','Dead bug'],m:['მუცელი','Abs','Пресс'],s:3,r:8,rest:45,side:1,how:'Lower back pressed to the floor. Move slowly.',gap:1},
+{id:'sp',figs:['sp'],n:['გვერდითი ფიცარი მუხლებზე','Side plank on knees','Боковая планка с колен'],m:['გვერდები','Obliques','Косые мышцы'],s:2,r:'30',rest:45,side:1,secs:1,how:'Elbow under shoulder. Hips up, body in one line.',gap:3},
+WALK]},
+K:{t:['მსუბუქი დღე: კარდიო ან გასეირნება','Light day: cardio or walk','Лёгкий день: кардио или прогулка'],min:55,ex:[
+{id:'k1',figs:['walk','walk2'],join:'or',n:['ბილიკი ან გასეირნება','Treadmill or outdoor walk','Дорожка или прогулка'],m:MU.cardio,how:'Treadmill incline 6–10% at 5–5.5 km/h, or a brisk 45-min walk outside.',dur:30,gap:2},
+{id:'k2',figs:['bike'],n:['ველოტრენაჟორი','Stationary bike','Велотренажёр'],m:['გული','Cardio','Кардио'],how:'Easy pace.',dur:10,gap:2},
+{id:'k3',figs:['st'],n:['გაჭიმვა','Stretching','Растяжка'],m:['მოქნილობა','Flexibility','Гибкость'],how:'Hamstrings, glutes, chest and back, 30 s each.',dur:12}]}};
+// Mon..Sun
+const WEEK=['R','A','R','B','R','C','K'];
+const WL={A:'A',B:'B',C:'C',K:'🚶',R:'–'};
 
-let cur=S.get('cur','A');if(!W[cur])cur='A';
-function sess(){const s=S.get('sess_'+cur,{});for(const k in s){const e=s[k];if(e&&e.sets&&e.sets.length&&typeof e.sets[0]!=='object')e.sets=e.sets.map(b=>({ok:!!b,kg:e.kg||'',r:''}))}return s}
-function renderW(){$('seg').innerHTML=Object.keys(W).map(k=>`<button class="${k===cur?'on':''}" data-w="${k}">${k}</button>`).join('');
-$('wsub').textContent=W[cur].t;const st=sess(),last=S.get('last',{}),lr=S.get('lastr',{});
-const log=S.get('log',[]).filter(x=>x.w===cur);$('lastw').textContent=log.length?'ბოლოს '+log[log.length-1].d.slice(5):'';
-$('exs').innerHTML=W[cur].ex.map(e=>{const s=(st[e.id]||{}).sets||[];const dn=s.filter(x=>x&&x.ok).length>=e.s;let body;
-if(!e.rest){const on=s[0]&&s[0].ok;body=`<button class="one ${on?'on':''}" data-one>${on?'✓ შესრულდა':'მონიშვნა'}</button>`}
-else{const pv=last[e.id]?esc(last[e.id])+(lr[e.id]?'×'+esc(lr[e.id]):''):'—';
-body=`<div class="sx h"><span></span><span>წინა</span><span>კგ</span><span>გამ.</span><span></span></div>`+Array.from({length:e.s},(_,j)=>{const x=s[j]||{};
-return `<div class="sx ${x.ok?'ok':''}" data-j="${j}"><span class="k">${j+1}</span><span class="pv">${pv}</span><input type="number" step="0.5" inputmode="decimal" data-f="kg" value="${esc(x.kg||'')}" placeholder="${esc(last[e.id]||'')}" aria-label="კგ"><input type="number" inputmode="numeric" data-f="r" value="${esc(x.r||'')}" placeholder="${esc(e.r.split(/[–\/\s]/)[0])}" aria-label="გამეორება"><button class="ck" data-ck aria-label="შესრულდა">✓</button></div>`}).join('')}
-return `<div class="card ex ${dn?'dn':''}" data-id="${e.id}" data-rest="${e.rest||0}"><div class="hd"><h3>${dn?'✓ ':''}${esc(e.n)}</h3><button class="i" data-tip aria-label="ტექნიკა">i</button></div><div class="sub">${e.s>1?e.s+'×':''}${esc(e.r)}${e.rest?' · '+e.rest+'წმ':''} · ${esc(e.en)}</div>${body}<div class="tip"><ul>${e.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="${yt(e.q)}" target="_blank" rel="noopener">▶ ვიდეო</a></div></div>`}).join('');count()}
-function count(){const st=sess();let t=0,d=0;W[cur].ex.forEach(e=>{t+=e.s;d+=((st[e.id]||{}).sets||[]).filter(x=>x&&x.ok).length});$('cnt').textContent=d+'/'+t;$('prog').style.width=(t?d/t*100:0)+'%'}
-$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cur=b.dataset.w;S.set('cur',cur);renderW()});
-$('exs').addEventListener('click',e=>{const c=e.target.closest('.ex');if(!c)return;const id=c.dataset.id;
-if(e.target.closest('[data-tip]')){c.querySelector('.tip').classList.toggle('on');return}
-const st=sess();st[id]=st[id]||{sets:[]};
-if(e.target.closest('[data-one]')){const x=st[id].sets[0]||{};x.ok=!x.ok;st[id].sets[0]=x;S.set('sess_'+cur,st);renderW();return}
-if(!e.target.closest('[data-ck]'))return;const row=e.target.closest('.sx'),j=+row.dataset.j,x=st[id].sets[j]||{};
-const kg=row.querySelector('[data-f=kg]'),r=row.querySelector('[data-f=r]');x.kg=kg.value||kg.placeholder;x.r=r.value||r.placeholder;x.ok=!x.ok;st[id].sets[j]=x;S.set('sess_'+cur,st);
-if(x.ok&&+c.dataset.rest)startT(+c.dataset.rest);renderW()});
-$('exs').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const c=e.target.closest('.ex'),j=+e.target.closest('.sx').dataset.j,st=sess();st[c.dataset.id]=st[c.dataset.id]||{sets:[]};const x=st[c.dataset.id].sets[j]||{};x[f]=e.target.value;st[c.dataset.id].sets[j]=x;S.set('sess_'+cur,st)});
-$('fin').addEventListener('click',()=>{const st=sess(),last=S.get('last',{}),lr=S.get('lastr',{});let n=0;
-for(const k in st){const ok=(st[k].sets||[]).filter(x=>x&&x.ok);n+=ok.length;const z=ok[ok.length-1];if(z&&z.kg){last[k]=z.kg;lr[k]=z.r||''}}
-if(!n){$('fin').textContent='ჯერ მონიშნე სეტები';setTimeout(()=>$('fin').textContent='დასრულება',1800);return}
-S.set('last',last);S.set('lastr',lr);const log=S.get('log',[]);log.push({d:today(),w:cur,n});S.set('log',log);S.set('sess_'+cur,{});stopT();cur=NX[cur];S.set('cur',cur);location.hash='today';renderAll()});
+let wsel=wdNow(),fsel=wdNow();
+const curKey=()=>WEEK[wsel];
+const W=()=>S.get('w',{}),SU=()=>S.get('su',{});
+const kgOf=e=>e.kg?(W()[e.id+'_'+curKey()]??e.kg):null;
+function sess(){const s=S.get('sess',{});return s.d===today()&&s.k===curKey()?s:{d:today(),k:curKey(),x:{}}}
+const fmt=m=>Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');
+const run=()=>S.get('run',null);
 
-let tl=0,tt=1,ti=null;const tb=$('timer'),C=150.8;
-function show(){$('tv').textContent=tl>0?Math.floor(tl/60)+':'+String(tl%60).padStart(2,'0'):'✓';$('tc').style.strokeDashoffset=(C*(1-Math.max(0,tl)/tt)).toFixed(1);$('tlb').textContent=tl>0?'დასვენება':'შემდეგი სეტი!'}
-function startT(s){clearInterval(ti);tl=tt=s;tb.classList.add('on');tb.classList.remove('done');show();ti=setInterval(()=>{tl--;show();if(tl<=0){clearInterval(ti);tb.classList.add('done');try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}setTimeout(()=>{if(tl<=0)tb.classList.remove('on')},5000)}},1000)}
-function stopT(){clearInterval(ti);tl=0;tb.classList.remove('on','done')}
-tb.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){tl=Math.max(1,tl+ +b.dataset.a);tt=Math.max(tt,tl);show()}});
-$('tstop').addEventListener('click',stopT);
+function renderDays(el,sel,lbl){const tn=wdNow();el.innerHTML=DN().map((n,i)=>`<button class="${i===sel?'on':''} ${i===tn?'tdy':''}" data-d="${i}">${n}<b>${lbl(i)}</b></button>`).join('')}
+function figsHtml(e){if(e.figs.length===1)return'';return `<div class="figs">${e.figs.map((f,i)=>(i?`<span class="j ${e.join==='or'?'or':''}">${e.join==='or'?t('or'):'+'}</span>`:'')+`<div class="f">${fig(f)}</div>`).join('')}</div>`}
 
-const meals=[['07:45','საუზმე','550 კკალ',['2–3 კვერცხი + 150 გ ხაჭო + ბოსტნეული + ჭვავის პური','შვრია 50 გ + ბერძნული იოგურტი 200 გ + ½ ბანანი + კაკალი','ომლეტი 2+2 ცილა + ბოსტნეული + 30 გ ყველი']],
-['11:00','წახემსება','200 კკალ',['ვაშლი + 20 გ თხილი','მაწონი/კეფირი 250 გ']],
-['13:30','ლანჩი','650 კკალ',['ბრინჯი/წიწიბურა 150 გ + ტუნა/ქათამი 150 გ + ბოსტნეული','ინდაური 150 გ + კარტოფილი 200 გ + სალათი','თევზი 180 გ + ბულგური 150 გ + ბოსტნეული']],
-['16:30','ვარჯიშამდე','250 კკალ',['ბანანი + ხაჭო 150 გ','პური + ინდაურის ფილე']],
-['20:00','ვახშამი','600 კკალ',['მაკარონი 60–70 გ + ქათამი 150 გ + ბოსტნეული','თევზი/ქათამი + კარტოფილი + ბოსტნეული','ომლეტი/ხაჭო + სალათი + პური']]];
-$('meals').innerHTML=meals.map(m=>`<details class="ml"><summary><span class="tm">${m[0]}</span><b>${m[1]}</b><span class="kc">${m[2]} ›</span></summary><ol>${m[3].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('');
-$('swaps').innerHTML=[['შვრია + თაფლი + ბანანი','+ იოგურტი ან კვერცხი, ½ ბანანი, თაფლი 1 ჩ.კ.'],['ბრინჯი + ტუნა','+ ბოსტნეული ½ თეფში + ზეითუნის ზეთი'],['მაკარონი + ყველი','ნაკლები მაკარონი + 150 გ ქათამი + ბოსტნეული']].map(s=>`<div class="sw"><s>${s[0]}</s><b>→ ${s[1]}</b></div>`).join('');
+function renderW(){const k=curKey();renderDays($('wdays'),wsel,i=>WL[WEEK[i]]);
+const r=run();
+if(k==='R'){$('wbody').innerHTML=`<div class="card rest"><div class="big">🛌</div><h3 style="margin-top:8px">${t('restT')}</h3><p class="mut">${t('restD')}</p></div>`}
+else{const p=P[k],s=sess(),up=S.get('up',{});let tm=0,cur=-1;
+const parts=p.ex.map((e,i)=>{const x=s.x[e.id]||[];const n=e.dur?1:e.s;const done=x.filter(Boolean).length>=n;if(!done&&cur<0)cur=i;
+const start=tm;tm+=(e.dur||(e.s*(e.side?1.4:0.8)+(e.s-1)*e.rest/60))+(e.gap||0);
+const kg=kgOf(e);const reps=e.r+(e.secs?t('sec'):'')+(e.side?t('side'):'');
+const rx=e.dur?`<div class="rx"><div class="pr" style="flex:1"><b>${e.dur} ${t('min')}</b><span>${t('dur')}</span></div></div>`
+:`<div class="rx">${kg!=null?`<div class="kg"><button data-adj="-" aria-label="−">−</button><div style="text-align:center"><b>${kg}</b> <small>${t('kg')}${e.each?' ×2':''}</small></div><button data-adj="+" aria-label="+">+</button></div>`:`<div class="pr" style="flex:1"><b>${t('bw')}</b></div>`}<div class="pr"><b>${e.s}×${esc(reps)}</b><span>${e.rest} ${t('betweenSets')}</span></div></div>`;
+const sets=e.dur?`<div class="sets"><button class="${x[0]?'ok':''}" data-s="0">${x[0]?'✓ ':''}${t('done')}</button></div>`
+:`<div class="sets">${Array.from({length:e.s},(_,j)=>`<button class="${x[j]?'ok':''}" data-s="${j}">${x[j]?'✓':j+1}</button>`).join('')}</div>`;
+const one=e.figs.length===1;
+const card=`<div class="card ex ${done?'dn':''} ${i===cur?'cur':''}" data-i="${i}">${up[e.id+'_'+k]?'<span class="up">↑ +'+esc(up[e.id+'_'+k])+' '+t('kg')+'</span>':''}<div class="t">${one?`<div class="fig">${fig(e.figs[0])}</div>`:''}<div style="flex:1;${one?'':'padding-left:28px'}"><span class="tm">${fmt(start)}</span><h3>${esc(tx(e.n))}</h3><span class="mus">${esc(tx(e.m))}</span></div></div><span class="no">${done?'✓':i+1}</span>${figsHtml(e)}<p class="how">${esc(e.how)}</p>${rx}${sets}</div>`;
+return card+(e.gap?`<div class="gap">${e.gap} ${t('gap')}</div>`:'')});
+const tot=p.ex.reduce((a,e)=>a+(e.dur?1:e.s),0),dn=p.ex.reduce((a,e)=>a+Math.min((s.x[e.id]||[]).filter(Boolean).length,e.dur?1:e.s),0);
+const el=r?Math.floor((Date.now()-r.t)/60000):0;
+$('wbody').innerHTML=`<div class="card"><div class="head"><span class="ic">${WL[k]}</span><div style="flex:1"><h3>${esc(tx(p.t))}</h3><span class="mut">≈ ${p.min} ${t('min')} · ${p.ex.length} ${t('exN')}</span></div><b>${dn}/${tot}</b></div><div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div>
+<div class="times"><div><span class="mut">${t('start')}</span><b>${r?hm(r.t):'—'}</b></div><div><span class="mut">${t('elapsed')}</span><b id="elap">${r?el+' '+t('min'):'—'}</b></div><div><span class="mut">${t('endE')}</span><b>${r?hm(r.t+p.min*60000):'—'}</b></div></div></div>`+parts.join('')}
+renderCx();renderHist();renderClock();route()}
 
-const docs=['TSH, FT4, FT3, სისხლის ანალიზი','ვარჯიშის ინტენსივობა — ენდოკრინოლოგი','HBsAg, HBV DNA, ელასტოგრაფია','ALT/AST 3 თვეში','კრეატინი — ექიმთან შეთანხმება','გასტროენტეროლოგი'];
-const dk=S.get('docs',{});$('docs').innerHTML=docs.map((d,i)=>`<label><input type="checkbox" data-i="${i}" ${dk[i]?'checked':''}><span>${d}</span></label>`).join('');
-$('docs').addEventListener('change',e=>{const d=S.get('docs',{});d[e.target.dataset.i]=e.target.checked;S.set('docs',d)});
-function renderDays(){const gd=gymDays();$('days').innerHTML=DN.map((n,i)=>`<button class="${gd.includes(i)?'on':''}" data-d="${i}">${n}</button>`).join('')}
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;let gd=gymDays();const i=+b.dataset.d;gd=gd.includes(i)?gd.filter(x=>x!==i):[...gd,i].sort();S.set('gdays',gd);renderDays();renderToday()});
+// custom exercises
+const CX=()=>S.get('cx',{});
+function renderCx(){const l=CX()[today()]||[];
+$('cxbox').style.display=l.length?'':'none';
+$('cxbox').innerHTML=`<h3>${t('today')}</h3>`+l.map((c,i)=>`<div class="cx"><div class="d"><b>${esc(c.n)}</b><small>${c.m?esc(c.m)+' '+t('min'):''}${c.kg?esc(c.kg)+' '+t('kg')+' · ':''}${c.s?esc(c.s)+'×'+esc(c.r||'—'):''}</small></div><button class="x" data-dx="${i}" aria-label="✕">✕</button></div>`).join('')}
+$('cxbox').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b)return;const c=CX();c[today()].splice(+b.dataset.dx,1);S.set('cx',c);renderCx();qCustom(today())});
+function fillList(){$('xlist').innerHTML=[...new Set(Object.values(P).flatMap(p=>p.ex.map(e=>tx(e.n))).concat({ka:['ბოქსი','იოგა','პილატესი','ცურვა','სირბილი','ფეხბურთი','კალათბურთი','გასეირნება'],en:['Boxing','Yoga','Pilates','Swimming','Running','Football','Basketball','Walk'],ru:['Бокс','Йога','Пилатес','Плавание','Бег','Футбол','Баскетбол','Прогулка']}[lang]).concat(['Body sculpt','TRX']))].map(n=>`<option value="${esc(n)}">`).join('')}
+$('addx').addEventListener('click',()=>{['xn','xk','xs','xr','xm'].forEach(i=>$(i).value='');$('shx').classList.add('on')});
+$('xsave').addEventListener('click',()=>{const v=i=>$(i).value.trim();if(!v('xn'))return;const c=CX();(c[today()]=c[today()]||[]).push({n:v('xn'),kg:v('xk'),s:v('xs'),r:v('xr'),m:v('xm')});S.set('cx',c);$('shx').classList.remove('on');renderCx();qCustom(today())});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.sheet').classList.remove('on')));
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('on')}));
 
-let ck='w';$('fd').value=today();
-function chart(){const m=S.get('meas',[]).filter(r=>r[ck]).sort((a,b)=>a.d<b.d?-1:1),svg=$('chart'),w=svg.clientWidth||320,h=150;
-if(m.length<1){svg.innerHTML=`<text x="${w/2}" y="75" text-anchor="middle" font-size="13" fill="#8e8e93">ჯერ მონაცემი არ არის</text>`;return}
-const v=m.map(r=>+r[ck]),mn=Math.min(...v)-1,mx=Math.max(...v)+1,x=i=>m.length<2?w/2:30+i*(w-44)/(m.length-1),y=a=>h-24-(a-mn)/(mx-mn)*(h-40);
-const p=v.map((a,i)=>x(i).toFixed(1)+','+y(a).toFixed(1)).join(' ');
-svg.innerHTML=[mx-1,mn+1].map(t=>`<line x1="28" x2="${w}" y1="${y(t)}" y2="${y(t)}" stroke="#e5e5ea"/><text x="0" y="${y(t)+4}" font-size="11" fill="#8e8e93">${t.toFixed(1)}</text>`).join('')+`<polyline points="${p}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linejoin="round"/>`+m.map((r,i)=>`<circle cx="${x(i)}" cy="${y(v[i])}" r="4" fill="#fff" stroke="#ff5a1f" stroke-width="2"/>`).join('')+`<text x="30" y="${h-4}" font-size="11" fill="#8e8e93">${esc(m[0].d.slice(5))}</text><text x="${w}" y="${h-4}" font-size="11" fill="#8e8e93" text-anchor="end">${esc(m[m.length-1].d.slice(5))}</text>`}
-$('ctg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;ck=b.dataset.k;$('ctg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chart()});
-function renderP(){const m=S.get('meas',[]).sort((a,b)=>a.d<b.d?-1:1);
-$('mrows').innerHTML=m.length?m.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="li"><div class="d"><b>${r.w?esc(r.w)+' კგ':''}${r.wa?' · '+esc(r.wa)+' სმ':''}</b><small>${esc(r.d)}${r.p?' · პულსი '+esc(r.p):''}${r.f?' · ცხიმი '+esc(r.f)+'%':''}${r.m?' · კუნთი '+esc(r.m):''}${r.v?' · ვისც. '+esc(r.v):''}</small></div><button class="x" data-del="${i}" aria-label="წაშლა">✕</button></div>`).join(''):'<p class="mut">ჯერ ჩანაწერი არ არის</p>';
-const ws=m.filter(r=>r.w),wa=m.filter(r=>r.wa),fs=m.filter(r=>r.f);const df=(a,k)=>{if(a.length<2)return'';const v=a[a.length-1][k]-a[0][k];return(v>0?'+':'')+v.toFixed(1)};const lv=(a,k)=>a.length?esc(a[a.length-1][k]):'—';
-$('big').innerHTML=`<div class="st"><span class="mut">წონა</span><b>${lv(ws,'w')}</b><span class="mut">${df(ws,'w')}</span></div><div class="st"><span class="mut">წელი</span><b>${lv(wa,'wa')}</b><span class="mut">${df(wa,'wa')}</span></div><div class="st"><span class="mut">ცხიმი %</span><b>${lv(fs,'f')}</b><span class="mut">${df(fs,'f')}</span></div>`;
-const l=S.get('log',[]).slice(-15).reverse();$('hist').innerHTML=l.length?l.map(x=>`<div class="li"><span class="badge">${esc(x.w)}</span><div class="d">${esc(x.d)}<small>${esc(x.n)} სეტი</small></div></div>`).join(''):'<p class="mut">ჯერ არ გაქვს</p>';chart()}
-$('addm').addEventListener('click',()=>{const g=id=>$(id).value;const r={d:g('fd')||today(),w:g('fw'),wa:g('fwa'),p:g('fp'),f:g('ff'),m:g('fm'),v:g('fv')};if(!r.w&&!r.wa&&!r.p&&!r.f&&!r.m&&!r.v)return;const m=S.get('meas',[]);m.push(r);S.set('meas',m);['fw','fwa','fp','ff','fm','fv'].forEach(id=>$(id).value='');$('addbox').open=false;renderP()});
-$('mrows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const m=S.get('meas',[]).sort((a,b)=>a.d<b.d?-1:1);m.splice(+b.dataset.del,1);S.set('meas',m);renderP()});
+function renderHist(){const l=S.get('log',[]).slice(-20).reverse();
+$('hist').innerHTML=l.length?l.map(z=>`<div class="hl"><span class="bd">${esc(WL[z.k]||z.k)}</span><div style="flex:1"><b>${esc(z.d)}</b> · ${z.start?esc(hm(z.start))+'–'+esc(hm(z.end)):''}<br><span class="mut">${esc(z.m)} ${t('min')}${z.n!=null?' · '+esc(z.n)+' '+t('setW'):''}</span></div></div>`).join(''):`<p class="mut">${t('empty')}</p>`}
 
-const tabs=['today','workout','food','progress','rules'];
-function route(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'today';tabs.forEach(x=>$(x).classList.toggle('on',x===t));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='workout')renderW();if(t==='today')renderToday();if(t==='progress')renderP();scrollTo(0,0)}
-function renderAll(){renderToday();renderW();renderP();renderDays()}
-addEventListener('hashchange',route);renderAll();route();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderToday()});
+$('wdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;wsel=+b.dataset.d;renderW()});
+$('wbody').addEventListener('click',e=>{const c=e.target.closest('.ex');if(!c)return;const ex=P[curKey()].ex[+c.dataset.i];
+const a=e.target.closest('[data-adj]');if(a){const w=W(),key=ex.id+'_'+curKey();w[key]=Math.max(0,+(kgOf(ex)+(a.dataset.adj==='+'?ex.st:-ex.st)).toFixed(1));S.set('w',w);renderW();return}
+const b=e.target.closest('[data-s]');if(!b)return;
+const s=sess();const x=s.x[ex.id]||[];const j=+b.dataset.s;x[j]=!x[j];s.x[ex.id]=x;S.set('sess',s);
+if(!run())startRun();
+const n=ex.dur?1:ex.s,cnt=x.filter(Boolean).length;
+if(x[j]){if(cnt<n&&ex.rest)startRest(ex.rest,'rest');else if(cnt>=n&&ex.gap)startRest(ex.gap*60,'brk')}
+renderW();
+const nx=$('wbody').querySelector('.ex.cur');if(nx&&x[j]&&cnt>=n)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),150)});
+
+// stopwatch + rest
+function startRun(){S.set('run',{t:Date.now(),k:curKey()});renderW()}
+let restEnd=0,restLbl='rest';
+function startRest(sec,l){restEnd=Date.now()+sec*1000;restLbl=l;$('rb').innerHTML='';renderClock()}
+function renderClock(){const r=run(),clk=$('clk'),act=$('act');
+act.textContent=r?t('stopB'):t('startB');act.classList.toggle('stop',!!r);
+const left=Math.ceil((restEnd-Date.now())/1000);
+if(r&&left>0){clk.className='clk rest';$('clbl').textContent=t(restLbl);$('ctime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!$('rb').innerHTML)$('rb').innerHTML='<button data-r="15">+15</button><button data-r="0">✕</button>'}
+else if(r&&restEnd&&left>-4){clk.className='clk go';$('clbl').textContent=t('go');$('ctime').textContent='▶';$('rb').innerHTML=''}
+else{clk.className='clk';$('rb').innerHTML='';const sec=r?Math.floor((Date.now()-r.t)/1000):0;$('clbl').textContent=r?t('startedAt')+' '+hm(r.t):t('pressStart');$('ctime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+if(left===0){try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}
+const el=$('elap');if(el&&r)el.textContent=Math.floor((Date.now()-r.t)/60000)+' '+t('min')}
+setInterval(()=>{if(run()||restEnd>Date.now()-5000)renderClock()},1000);
+$('rb').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;restEnd=+b.dataset.r?restEnd+15000:0;$('rb').innerHTML='';renderClock()});
+$('act').addEventListener('click',()=>{const r=run();if(!r){startRun();return}
+const k=r.k,p=P[k],s=sess(),w=W(),su=SU(),up={};const end=Date.now();let n=0,rows=[];
+if(p&&s.k===k)p.ex.forEach(e=>{const x=s.x[e.id]||[],dn=x.filter(Boolean).length;n+=dn;
+rows.push({n:e.n[0],kg:e.kg?(w[e.id+'_'+k]??e.kg):'',r:e.dur?'':e.r,s:dn,ps:e.dur?1:e.s,m:e.dur||''});
+if(!e.kg)return;const key=e.id+'_'+k;if(dn>=e.s){su[key]=(su[key]||0)+1;if(su[key]>=2){w[key]=+((w[key]??e.kg)+e.st).toFixed(1);su[key]=0;up[key]=e.st}}else su[key]=0});
+S.set('w',w);S.set('su',su);S.set('up',up);
+const m=Math.max(1,Math.round((end-r.t)/60000)),id='w'+r.t;const l=S.get('log',[]);l.push({id,d:today(),k,m,n,start:r.t,end});S.set('log',l);
+queue({type:'workout',id,date:today(),weekday:DNK[wdNow()],plan:k==='R'?'Rest':k,start:hm(r.t),end:hm(end),minutes:m,sets:n,planned:p?p.ex.reduce((a,e)=>a+(e.dur?1:e.s),0):0,rows});
+S.set('run',null);S.set('sess',{});restEnd=0;renderW();scrollTo(0,0);flush()});
+
+// ---------- FOOD ----------
+const F={egg:['🥚','კვერცხი','Eggs','Яйца'],oml:['🍳','ომლეტი','Omelette','Омлет'],tvo:['🥣','ხაჭო','Cottage cheese','Творог'],oat:['🌾','შვრია','Oats','Овсянка'],yog:['🥛','იოგურტი','Greek yogurt','Греческий йогурт'],mat:['🥛','მაწონი','Matsoni','Мацони'],kef:['🥛','კეფირი','Kefir','Кефир'],ban:['🍌','ბანანი','Banana','Банан'],ber:['🫐','კენკრა','Berries','Ягоды'],nut:['🥜','კაკალი','Walnuts','Грецкий орех'],app:['🍎','ვაშლი','Apple','Яблоко'],pea:['🍐','მსხალი','Pear','Груша'],brd:['🍞','ჭვავის პური','Rye bread','Ржаной хлеб'],cuc:['🥒','კიტრი','Cucumber','Огурец'],tom:['🍅','პომიდორი','Tomato','Помидор'],sal:['🥗','სალათი','Salad','Салат'],bro:['🥦','ბოსტნეული','Vegetables','Овощи'],car:['🥕','სტაფილო','Carrot','Морковь'],ric:['🍚','ბრინჯი','Rice','Рис'],buc:['🍲','წიწიბურა','Buckwheat','Гречка'],bul:['🍲','ბულგური','Bulgur','Булгур'],pot:['🥔','კარტოფილი','Potato','Картофель'],pas:['🍝','მაკარონი','Pasta','Макароны'],tun:['🐟','ტუნა','Tuna','Тунец'],fis:['🐟','თევზი','Fish','Рыба'],chk:['🍗','ქათამი','Chicken','Курица'],tur:['🦃','ინდაური','Turkey','Индейка'],bef:['🥩','საქონელი','Beef','Говядина'],che:['🧀','ყველი','Cheese','Сыр'],avo:['🥑','ავოკადო','Avocado','Авокадо'],oil:['🫒','ზეთი','Olive oil','Оливковое масло'],cof:['☕','ყავა','Coffee','Кофе']};
+const fn=k=>F[k][1+li()];
+const T=[['07:45',['საუზმე','Breakfast','Завтрак']],['11:00',['წახემსება','Snack','Перекус']],['13:30',['ლანჩი','Lunch','Обед']],['16:30',['წახემსება','Snack','Перекус']],['20:00',['ვახშამი','Dinner','Ужин']]];
+const UNIT=[[' გ',' g',' г'],['ც','pcs','шт'],['ნაჭ','slice','ломт.'],['ქილა','can','банка'],['ჩ.კ','tbsp','ст.л.'],['დიდი','large','большой'],['ცილა','whites','белка']];
+const tu=a=>li()?UNIT.reduce((s,u)=>s.split(u[0]).join(u[li()]),a):a;
+const MN={
+g1:[['egg|3 ც|210','tvo|150 გ|180','cuc|1|15','tom|1|20','brd|1 ნაჭ|80','cof|1|5'],['app|1|80','nut|20 გ|130'],['ric|200 გ|260','tun|1 ქილა|130','bro|200 გ|70','oil|1 ჩ.კ|40'],['ban|1|105','yog|200 გ|150'],['chk|150 გ|250','pot|200 გ|170','sal|დიდი|100']],
+r1:[['oat|50 გ|190','yog|200 გ|150','ber|100 გ|55','nut|15 გ|100','cof|1|5'],['mat|250 გ|150'],['tur|150 გ|210','buc|150 გ|165','car|1|30','bro|150 გ|50'],['pea|1|100','che|30 გ|100'],['fis|180 გ|250','sal|დიდი|100','brd|1 ნაჭ|80']],
+g2:[['oml|2+2 ცილა|210','bro|100 გ|35','che|30 გ|100','brd|1 ნაჭ|80','cof|1|5'],['app|1|80','nut|20 გ|130'],['chk|150 გ|250','bul|150 გ|125','bro|200 გ|70'],['brd|1 ნაჭ|80','tur|80 გ|110','cuc|1|15'],['pas|70 გ|250','chk|150 გ|250','bro|150 გ|50']],
+r2:[['egg|3 ც|210','avo|½|120','brd|1 ნაჭ|80','tom|1|20','cof|1|5'],['kef|250 გ|130'],['bef|150 გ|260','pot|200 გ|170','sal|დიდი|100'],['app|1|80','tvo|100 გ|120'],['oml|2+2 ცილა|210','sal|დიდი|100','brd|1 ნაჭ|80']],
+g3:[['oat|50 გ|190','yog|200 გ|150','ban|½|55','nut|15 გ|100','cof|1|5'],['app|1|80','nut|20 გ|130'],['fis|180 გ|250','ric|200 გ|260','bro|200 გ|70'],['ban|1|105','tvo|150 გ|180'],['tur|150 გ|210','buc|150 გ|165','sal|დიდი|100']],
+k1:[['egg|3 ც|210','tvo|150 გ|180','cuc|1|15','brd|1 ნაჭ|80','cof|1|5'],['mat|250 გ|150'],['chk|150 გ|250','pot|200 გ|170','sal|დიდი|100'],['pea|1|100','nut|20 გ|130'],['fis|180 გ|250','bro|200 გ|70','brd|1 ნაჭ|80']],
+r3:[['oml|2+2 ცილა|210','tom|1|20','che|30 გ|100','brd|1 ნაჭ|80','cof|1|5'],['kef|250 გ|130'],['bef|150 გ|260','bul|150 გ|125','sal|დიდი|100'],['mat|200 გ|120','ber|100 გ|55'],['tvo|200 გ|240','cuc|1|15','tom|1|20','brd|1 ნაჭ|80']]};
+const DM=['r1','g1','r2','g2','r3','g3','k1'];
+const EXF=[['🍞',['პური','Bread','Хлеб'],'1 ნაჭ',80],['🧀',['ხაჭაპური','Khachapuri','Хачапури'],'1 ნაჭ',300],['🫓',['ლობიანი','Lobiani','Лобиани'],'1 ნაჭ',280],['🥟',['ხინკალი','Khinkali','Хинкали'],'1 ც',85],['🍖',['მწვადი','Mtsvadi (BBQ)','Мцвади'],'150 გ',380],['🍫',['შოკოლადი','Chocolate','Шоколад'],'25 გ',135],['🍪',['ორცხობილა','Cookies','Печенье'],'2 ც',140],['🍰',['ნამცხვარი','Cake','Торт'],'1 ნაჭ',350],['🍕',['პიცა','Pizza','Пицца'],'1 ნაჭ',280],['🍟',['ფრი','Fries','Картофель фри'],'150 გ',400],['🍌',['ბანანი','Banana','Банан'],'1',105],['🍎',['ვაშლი','Apple','Яблоко'],'1',80],['🥜',['თხილი','Hazelnuts','Фундук'],'30 გ',190],['🥛',['მაწონი','Matsoni','Мацони'],'250 გ',150],['🥚',['კვერცხი','Egg','Яйцо'],'1',70],['☕',['ყავა რძით','Coffee with milk','Кофе с молоком'],'1',60],['🥤',['გაზიანი','Soda','Газировка'],'330 მლ',140],['🧃',['წვენი','Juice','Сок'],'250 მლ',110]];
+UNIT.push(['მლ','ml','мл']);
+const FM=()=>S.get('fm',{});
+const dayRec=d=>FM()[d]||{e:{},x:[],w:0};
+function setRec(d,r){const f=FM();f[d]=r;S.set('fm',f);qDay(d)}
+const plan=i=>MN[DM[i]];
+function renderF(){renderDays($('fdays'),fsel,i=>({A:'💪',B:'💪',C:'💪',K:'🚶',R:'·'}[WEEK[i]]));
+const d=dateOf(fsel),rec=dayRec(d),pl=plan(fsel);
+let pk=0,ek=0;pl.forEach((m,i)=>m.forEach((it,j)=>{const k=+it.split('|')[2];pk+=k;if(rec.e[i+'-'+j])ek+=k}));
+const xk=rec.x.reduce((a,x)=>a+(+x.k||0),0);
+$('fsum').innerHTML=`<div><small>${t('ate')}</small><b>${ek+xk}</b><small>${t('kcal')}</small></div><div><small>${t('plan')}</small><b>${pk}</b><small>${t('kcal')}</small></div><div><small>${t('extra')}</small><b style="color:${xk?'var(--acc)':'inherit'}">${xk?'+'+xk:0}</b><small>${t('kcal')}</small></div>`;
+$('wlbl').textContent=`${t('water')} · ${(rec.w*.25).toFixed(2).replace(/\.?0+$/,'')||0} / 3 ${t('l')}`;
+$('wgl').innerHTML=Array.from({length:12},(_,i)=>`<span class="${i<rec.w?'on':''}">💧</span>`).join('');
+const now=new Date(),mins=now.getHours()*60+now.getMinutes();let ni=-1;if(fsel===wdNow())ni=T.findIndex((_,i)=>{const n=T[i+1];const[h,m]=(n?n[0]:'23:59').split(':');return mins<+h*60+ +m});
+$('meals').innerHTML=pl.map((m,i)=>{const kc=m.reduce((a,it)=>a+ +it.split('|')[2],0),all=m.every((_,j)=>rec.e[i+'-'+j]);
+return `<div class="ml ${i===ni?'now':''}"><div class="h"><b>${T[i][0]}</b><span>${tx(T[i][1])}</span></div><div class="card"><div class="mh"><span class="kc">${kc} ${t('kcal')}</span><button class="all" data-all="${i}">${all?t('allDone'):t('all')}</button></div><div class="plate">${m.map((it,j)=>{const[k,a]=it.split('|');return `<button class="fd ${rec.e[i+'-'+j]?'ok':''}" data-e="${i}-${j}"><i>${F[k][0]}</i><span>${esc(fn(k))}<br><b>${esc(tu(a))}</b></span></button>`}).join('')}</div></div></div>`}).join('');
+$('extras').innerHTML=rec.x.map((x,i)=>`<div class="fd ok"><button class="rm" data-rx="${i}" aria-label="✕">✕</button><i>${esc(x.i||'🍽')}</i><span>${esc(x.n)}<br><b>${esc(tu(x.a||''))} · ${esc(x.k)}</b></span></div>`).join('');
+$('exk').textContent=xk?xk+' '+t('kcal'):'';
+$('fcat').innerHTML=EXF.map((x,i)=>`<button data-c="${i}"><i>${x[0]}</i><span>${esc(tx(x[1]))}</span><small>${esc(tu(x[2]))} · ${x[3]}</small></button>`).join('')}
+$('fdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;fsel=+b.dataset.d;renderF()});
+$('meals').addEventListener('click',e=>{const d=dateOf(fsel),rec=dayRec(d);
+const a=e.target.closest('[data-all]');if(a){const i=+a.dataset.all,m=plan(fsel)[i],all=m.every((_,j)=>rec.e[i+'-'+j]);m.forEach((_,j)=>rec.e[i+'-'+j]=!all);setRec(d,rec);renderF();return}
+const b=e.target.closest('[data-e]');if(!b)return;rec.e[b.dataset.e]=!rec.e[b.dataset.e];setRec(d,rec);renderF()});
+$('extras').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;const d=dateOf(fsel),rec=dayRec(d);rec.x.splice(+b.dataset.rx,1);setRec(d,rec);renderF()});
+$('wp').addEventListener('click',()=>{const d=dateOf(fsel),r=dayRec(d);r.w++;setRec(d,r);renderF()});
+$('wm').addEventListener('click',()=>{const d=dateOf(fsel),r=dayRec(d);r.w=Math.max(0,r.w-1);setRec(d,r);renderF()});
+$('addf').addEventListener('click',()=>{['fn','fk','fa'].forEach(i=>$(i).value='');$('shf').classList.add('on')});
+function addExtra(x){const d=dateOf(fsel),r=dayRec(d);r.x.push(x);setRec(d,r);$('shf').classList.remove('on');renderF()}
+$('fcat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const x=EXF[+b.dataset.c];addExtra({i:x[0],n:x[1][0],a:x[2],k:x[3],t:hm(Date.now())})});
+$('fsave').addEventListener('click',()=>{const n=$('fn').value.trim(),k=$('fk').value;if(!n)return;addExtra({i:'🍽',n,a:$('fa').value.trim(),k:+k||0,t:hm(Date.now())})});
+
+// ---------- SYNC to Google Sheets (Apps Script web app); data always in Georgian ----------
+function queue(ev){const q=S.get('q',[]).filter(x=>!(x.type===ev.type&&(ev.type==='workout'?x.id===ev.id:x.date===ev.date)));q.push(ev);S.set('q',q);cloud()}
+let qt=null;function soon(){clearTimeout(qt);qt=setTimeout(flush,2500)}
+function qDay(d){const i=(new Date(d+'T12:00').getDay()+6)%7,rec=dayRec(d),items=[];
+plan(i).forEach((m,mi)=>m.forEach((it,j)=>{const[k,a,c]=it.split('|');items.push({time:T[mi][0],meal:T[mi][1][0],item:F[k][1],amount:a,kcal:+c,type:'plan',eaten:!!rec.e[mi+'-'+j]})}));
+rec.x.forEach(x=>items.push({time:x.t||'',meal:'დამატებით',item:x.n,amount:x.a||'',kcal:+x.k||0,type:'extra',eaten:true}));
+queue({type:'day',date:d,weekday:DNK[i],water:rec.w,items});soon()}
+function qCustom(d){queue({type:'custom',date:d,rows:(CX()[d]||[]).map(c=>({n:c.n,kg:c.kg,r:c.r,s:c.s,m:c.m}))});soon()}
+let CFG=null;
+async function loadCfg(){try{const r=await fetch('config.json',{cache:'no-store'});const j=await r.json();if(j.url&&/^https:\/\/script\.google\.com\//.test(j.url)){CFG=j;S.set('cfg',j)}}catch(e){CFG=S.get('cfg',null)}}
+async function flush(){const q=S.get('q',[]);cloud();if(!CFG||!q.length||!navigator.onLine)return;
+try{const r=await fetch(CFG.url,{method:'POST',body:JSON.stringify({key:CFG.key,events:q})});const j=await r.json();
+if(j.ok){const sent=new Set(q.map(x=>JSON.stringify(x)));S.set('q',S.get('q',[]).filter(x=>!sent.has(JSON.stringify(x))));S.set('last',Date.now())}}catch(e){}cloud()}
+function cloud(){const n=S.get('q',[]).length;['cloud1','cloud2'].forEach(id=>{const b=$(id);if(!CFG){b.textContent='☁';b.className='cloud'}else if(n){b.textContent='☁ '+n;b.className='cloud wait'}else{b.textContent='☁ ✓';b.className='cloud ok'}})}
+document.querySelectorAll('[data-sync]').forEach(b=>b.addEventListener('click',flush));
+async function autoSync(){await loadCfg();if(!CFG){cloud();return}
+if(!S.get('init',0)){Object.keys(FM()).forEach(qDay);Object.keys(CX()).forEach(qCustom);S.set('init',1)}
+// re-send yesterday and today so each finished day is complete in the sheet
+const y=new Date();y.setDate(y.getDate()-1);[iso(y),today()].forEach(d=>{if(FM()[d])qDay(d)});flush()}
+addEventListener('online',flush);
+
+const tabs=['workout','food'];
+function route(){const h=location.hash.slice(1),tb=tabs.includes(h)?h:'workout';tabs.forEach(x=>$(x).classList.toggle('on',x===tb));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tb));$('sw').classList.toggle('on',tb==='workout')}
+function renderAll(){fillList();renderW();renderF()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderClock();renderF();autoSync()}});
+applyLang();renderAll();route();cloud();autoSync();
 try{if('serviceWorker' in navigator&&!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 }
 </script>
