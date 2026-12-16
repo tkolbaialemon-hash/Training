@@ -137,8 +137,8 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 <div class="top"><h1 data-i="food"></h1><div class="tr"><button class="cloud pchip"></button><div class="lang" id="lang2"></div><button class="cloud" id="cloud2" data-sync>☁</button></div></div>
 <div class="wk" id="fwk"></div><div class="days" id="fdays"></div><button class="addb" id="rlist" style="border-style:solid;background:var(--card);color:var(--ink)"></button>
 <div class="sum" id="fsum"></div>
-<div class="card water"><div style="flex:1"><div class="mut" id="wlbl"></div><div class="gl" id="wgl"></div></div><button id="wm" aria-label="−">−</button><button class="p" id="wp" aria-label="+">+</button></div>
-<div id="meals" style="margin-top:8px"></div>
+<div class="card water"><div style="flex:1"><div class="mut" id="wlbl"></div><div class="gl" id="wgl"></div></div><button id="wm" aria-label="−">−</button><button class="p" id="wp" aria-label="+">+</button></div><button class="crb" id="crb"></button>
+<div class="legend" id="legend"></div><div id="meals" style="margin-top:8px"></div>
 <div class="ml"><div class="h"><b>+</b><span data-i="extraS"></span></div><div class="card"><div class="mh"><h3 data-i="extraT"></h3><span class="kc" id="exk"></span></div><div class="plate" id="extras"></div><button class="addb" id="addf" style="margin-bottom:0" data-i="addFood"></button></div></div>
 </div></section>
 
@@ -174,6 +174,14 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .who button span{display:block;font-size:13px;font-weight:600;color:var(--mut)}
 </style>
 <div class="who" id="who"><h1 data-i="who"></h1><button data-p="tg">💪 <span data-i="n_tg"></span></button><button data-p="kh">🌸 <span data-i="n_kh"></span></button></div>
+<style>
+.gd{position:absolute;top:6px;left:6px;width:9px;height:9px;border-radius:50%}
+.legend .gd{position:static;display:inline-block;margin-right:4px;vertical-align:middle}
+.g-p{background:#ff5a1f}.g-c{background:#ffcc00}.g-f{background:#af52de}.g-v{background:#34c759}.g-x{background:#c7c7cc}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:10px 4px 0}.legend p{flex-basis:100%;margin:2px 0 0}
+.crb{display:block;width:100%;min-height:46px;border-radius:14px;background:var(--card);font-weight:700;margin:8px 0;border:2px dashed #cfd0d6;color:var(--mut)}
+.crb.on{background:#e9f8ee;border:2px solid var(--ok);color:var(--ok)}
+</style>
 <div class="sheet" id="shr"><div class="in"><div class="hd"><span></span><button class="x" data-close>✕</button></div><div id="rbody"></div></div></div>
 <div class="sheet" id="shx"><div class="in"><div class="hd"><h3 data-i="myEx"></h3><button class="x" data-close>✕</button></div>
 <div class="fld"><label class="w3"><span data-i="name"></span><input id="xn" list="xlist" data-ip="exPh"></label>
@@ -247,7 +255,7 @@ ate:['შეჭამე','Eaten','Съедено'],plan:['გეგმა','Pla
 all:['ყველა ✓','All ✓','Всё ✓'],allDone:['✓ შევჭამე','✓ Eaten','✓ Съедено'],
 synced:['✓ სინქრონიზებულია','✓ Synced','✓ Синхронизировано'],sending:['იგზავნება…','Sending…','Отправка…'],err:['შეცდომა','Error','Ошибка'],
 offline:['ვერ დაუკავშირდა. მონაცემები შენახულია და მოგვიანებით გაიგზავნება.','No connection. Data is saved and will be sent later.','Нет связи. Данные сохранены и будут отправлены позже.'],
-plus:['+','+','+'],thisW:['ეს კვირა','This week','Эта неделя'],nextW:['შემდეგი კვირა','Next week','След. неделя'],menuN:['მენიუ','Menu','Меню'],n_tg:['თენგო','Tengo','Тенго'],n_kh:['ხატია','Khatia','Хатия'],fam:['თენგო + ხატია','Tengo + Khatia','Тенго + Хатия'],who:['ვინ ხარ?','Who are you?','Кто вы?'],prodN:['პროდუქტი','items','продуктов'],shop:['საყიდლები','Shopping','Покупки'],copy:['📋 სიის კოპირება','📋 Copy list','📋 Копировать список'],copied:['✓ დაკოპირდა','✓ Copied','✓ Скопировано'],shopNote:['ხორცი და თევზი ნედლი წონით, მარცვლეული მშრალი წონით. რაც იყიდე, მონიშნე.','Meat and fish by raw weight, grains by dry weight. Tick what you bought.','Мясо и рыба в сыром весе, крупы в сухом. Отмечайте купленное.'],or:['ან','or','или']};
+plus:['+','+','+'],thisW:['ეს კვირა','This week','Эта неделя'],nextW:['შემდეგი კვირა','Next week','След. неделя'],menuN:['მენიუ','Menu','Меню'],prot:['ცილა','Protein','Белок'],target:['მიზანი','target','цель'],cr:['კრეატინი 5 გ','Creatine 5 g','Креатин 5 г'],lp:['ცილა','Protein','Белок'],lc:['ნახშირწყალი','Carbs','Углеводы'],lf:['ცხიმი','Fat','Жиры'],lv:['ბოსტნეული','Veg','Овощи'],lx:['ხილი','Fruit','Фрукты'],sleepNote:['თეფში: ცილა + ნახშირწყალი + ცხიმი + ბოსტნეული. ვახშამი დაძინებამდე 2–3 სთ-ით ადრე.','Plate: protein + carb + fat + veg. Dinner 2–3 h before sleep.','Тарелка: белок + углеводы + жиры + овощи. Ужин за 2–3 ч до сна.'],n_tg:['თენგო','Tengo','Тенго'],n_kh:['ხატია','Khatia','Хатия'],fam:['თენგო + ხატია','Tengo + Khatia','Тенго + Хатия'],who:['ვინ ხარ?','Who are you?','Кто вы?'],prodN:['პროდუქტი','items','продуктов'],shop:['საყიდლები','Shopping','Покупки'],copy:['📋 სიის კოპირება','📋 Copy list','📋 Копировать список'],copied:['✓ დაკოპირდა','✓ Copied','✓ Скопировано'],shopNote:['ხორცი და თევზი ნედლი წონით, მარცვლეული მშრალი წონით. რაც იყიდე, მონიშნე.','Meat and fish by raw weight, grains by dry weight. Tick what you bought.','Мясо и рыба в сыром весе, крупы в сухом. Отмечайте купленное.'],or:['ან','or','или']};
 const t=k=>tx(L[k]);
 const DNL=[['ორშ','სამ','ოთხ','ხუთ','პარ','შაბ','კვი'],['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['Пн','Вт','Ср','Чт','Пт','Сб','Вс']];
 const DN=()=>DNL[li()];
@@ -457,69 +465,82 @@ S.set('run',null);S.set('sess',{});restEnd=0;renderW();scrollTo(0,0);flush()});
 
 // ---------- FOOD (4-week rotating menu) ----------
 // fields: e emoji, n names, u unit, k kcal per unit, c category, p pack size, f shop factor (cooked→dry/raw), s shop key, pl pack label
-const fd=(e,n,u,k,c,p,f,s,pl)=>({e,n,u,k,c,p,f:f||1,s,pl});
+const fd=(e,n,u,k,pr,g,c,p,f,s,pl)=>({e,n,u,k,pr,g,c,p,f:f||1,s,pl});
 const F={
-egg:fd('🥚',['კვერცხი','Eggs','Яйца'],'pc',70,'d',10),
-oml:fd('🍳',['ომლეტი','Omelette','Омлет'],'pc',70,'d',10,1,'egg'),
-tvo:fd('🥣',['ხაჭო','Cottage cheese','Творог'],'g',1.2,'d',250),
-yog:fd('🥛',['ბერძნული იოგურტი','Greek yogurt','Греческий йогурт'],'g',0.75,'d',400),
-mat:fd('🥛',['მაწონი','Matsoni','Мацони'],'g',0.6,'d',500),
-kef:fd('🥛',['კეფირი','Kefir','Кефир'],'ml',0.5,'d',1000),
-che:fd('🧀',['ყველი','Cheese','Сыр'],'g',2.9,'d',300),
-oat:fd('🌾',['შვრია','Oats','Овсянка'],'g',3.8,'g',500),
-brd:fd('🍞',['ჭვავის პური','Rye bread','Ржаной хлеб'],'sl',80,'g',14,1,null,['პური (≈14 ნაჭ)','loaf (≈14 slices)','буханка (≈14 ломт.)']),
-ric:fd('🍚',['ბრინჯი','Rice','Рис'],'g',1.3,'g',1000,0.36),
-buc:fd('🍲',['წიწიბურა','Buckwheat','Гречка'],'g',1.1,'g',900,0.37),
-bul:fd('🍲',['ბულგური','Bulgur','Булгур'],'g',0.83,'g',500,0.38),
-pas:fd('🍝',['მაკარონი','Pasta','Макароны'],'g',3.5,'g',500),
-pot:fd('🥔',['კარტოფილი','Potato','Картофель'],'g',0.85,'v',0),
-bro:fd('🥦',['ბოსტნეული (ბროკოლი, ყაბაყი)','Vegetables (broccoli, zucchini)','Овощи (брокколи, кабачок)'],'g',0.35,'v',400),
-sal:fd('🥗',['სალათის ბოსტნეული','Salad vegetables','Овощи для салата'],'g',0.4,'v',500),
-cuc:fd('🥒',['კიტრი','Cucumber','Огурец'],'pc',15,'v'),
-tom:fd('🍅',['პომიდორი','Tomato','Помидор'],'pc',20,'v'),
-car:fd('🥕',['სტაფილო','Carrot','Морковь'],'pc',30,'v'),
-avo:fd('🥑',['ავოკადო','Avocado','Авокадо'],'pc',240,'v'),
-ban:fd('🍌',['ბანანი','Banana','Банан'],'pc',105,'f'),
-app:fd('🍎',['ვაშლი','Apple','Яблоко'],'pc',80,'f'),
-pea:fd('🍐',['მსხალი','Pear','Груша'],'pc',100,'f'),
-kiw:fd('🥝',['კივი','Kiwi','Киви'],'pc',45,'f'),
-ber:fd('🫐',['კენკრა (გაყინული)','Berries (frozen)','Ягоды (замороженные)'],'g',0.55,'f',400),
-nut:fd('🥜',['კაკალი','Walnuts','Грецкий орех'],'g',6.5,'f',200),
-hzl:fd('🌰',['თხილი','Hazelnuts','Фундук'],'g',6.3,'f',200),
-chk:fd('🍗',['ქათმის ფილე','Chicken breast','Куриное филе'],'g',1.65,'m',0,1.3),
-tur:fd('🦃',['ინდაურის ფილე','Turkey breast','Филе индейки'],'g',1.4,'m',0,1.3),
-bef:fd('🥩',['საქონლის უცხიმო ხორცი','Lean beef','Постная говядина'],'g',1.75,'m',0,1.35),
-fis:fd('🐟',['თევზი (კალმახი, ქაშაყი)','Fish (trout, hake)','Рыба (форель, хек)'],'g',1.4,'m',0,1.25),
-tun:fd('🐟',['ტუნა საკუთარ წვენში','Tuna in water','Тунец в с/с'],'can',130,'m',1),
-oil:fd('🫒',['ზეითუნის ზეთი','Olive oil','Оливковое масло'],'tsp',40,'o',100,1,null,['ბოთლი 500 მლ','500 ml bottle','бутылка 500 мл']),
-dch:fd('🍫',['შავი შოკოლადი','Dark chocolate','Тёмный шоколад'],'g',5.5,'o',100),
-cof:fd('☕',['ყავა','Coffee','Кофе'],'cup',5,'o',30,1,null,['შეკვრა 250 გ','250 g pack','пачка 250 г'])};
+egg:fd('🥚',['კვერცხი','Eggs','Яйца'],'pc',70,6.3,'p','d',10),
+oml:fd('🍳',['ომლეტი','Omelette','Омлет'],'pc',70,6.3,'p','d',10,1,'egg'),
+tvo:fd('🥣',['ხაჭო','Cottage cheese','Творог'],'g',1.2,0.17,'p','d',250),
+yog:fd('🥛',['ბერძნული იოგურტი','Greek yogurt','Греческий йогурт'],'g',0.75,0.09,'p','d',400),
+mat:fd('🥛',['მაწონი','Matsoni','Мацони'],'g',0.6,0.03,'p','d',500),
+kef:fd('🥛',['კეფირი','Kefir','Кефир'],'ml',0.5,0.03,'p','d',1000),
+che:fd('🧀',['ყველი','Cheese','Сыр'],'g',2.9,0.22,'p','d',300),
+chk:fd('🍗',['ქათმის ფილე','Chicken breast','Куриное филе'],'g',1.65,0.31,'p','m',0,1.3),
+tur:fd('🦃',['ინდაურის ფილე','Turkey breast','Филе индейки'],'g',1.4,0.29,'p','m',0,1.3),
+bef:fd('🥩',['საქონლის უცხიმო ხორცი','Lean beef','Постная говядина'],'g',1.75,0.28,'p','m',0,1.35),
+fis:fd('🐟',['თეთრი თევზი (კალმახი, ქაშაყი)','White fish (trout, hake)','Белая рыба (форель, хек)'],'g',1.4,0.22,'p','m',0,1.25),
+slm:fd('🍣',['ორაგული','Salmon','Лосось'],'g',2.0,0.22,'p','m',0,1.25),
+len:fd('🫘',['წითელი ოსპი','Red lentils','Красная чечевица'],'g',1.16,0.09,'p','g',500,0.4),
+oat:fd('🌾',['შვრია','Oats','Овсянка'],'g',3.8,0.13,'c','g',500),
+brd:fd('🍞',['მარცვლოვანი პური','Wholegrain bread','Цельнозерновой хлеб'],'sl',80,3,'c','g',14,1,null,['პური (≈14 ნაჭ)','loaf (≈14 slices)','буханка (≈14 ломт.)']),
+rck:fd('🍘',['ბრინჯის ხრაშუნა','Rice cakes','Рисовые хлебцы'],'pc',35,0.8,'c','g',14,1,null,['შეკვრა (≈14 ც)','pack (≈14 pcs)','пачка (≈14 шт)']),
+ric:fd('🍚',['ბრინჯი','Rice','Рис'],'g',1.3,0.027,'c','g',1000,0.36),
+buc:fd('🍲',['წიწიბურა','Buckwheat','Гречка'],'g',1.1,0.045,'c','g',900,0.37),
+bul:fd('🍲',['ბულგური','Bulgur','Булгур'],'g',0.83,0.031,'c','g',500,0.38),
+qui:fd('🍚',['ქინოა','Quinoa','Киноа'],'g',1.2,0.044,'c','g',500,0.36),
+pas:fd('🍝',['მაკარონი (მაგარი ხორბალი)','Durum pasta','Макароны (твёрдые сорта)'],'g',3.5,0.13,'c','g',500),
+swp:fd('🍠',['ტკბილი კარტოფილი','Sweet potato','Батат'],'g',0.86,0.016,'c','v',0),
+pot:fd('🥔',['კარტოფილი','Potato','Картофель'],'g',0.85,0.02,'c','v',0),
+bro:fd('🥦',['ბროკოლი','Broccoli','Брокколи'],'g',0.35,0.025,'v','v',400),
+cau:fd('🥬',['ყვავილოვანი კომბოსტო','Cauliflower','Цветная капуста'],'g',0.25,0.02,'v','v',0),
+spn:fd('🌿',['ისპანახი','Spinach','Шпинат'],'g',0.23,0.029,'v','v',250),
+sal:fd('🥗',['სალათის ფურცელი და მწვანილი','Lettuce & greens','Салат и зелень'],'g',0.4,0.01,'v','v',0),
+gpp:fd('🫑',['ბულგარული წიწაკა','Bell pepper','Болгарский перец'],'pc',25,0.9,'v','v'),
+cuc:fd('🥒',['კიტრი','Cucumber','Огурец'],'pc',15,0.7,'v','v'),
+tom:fd('🍅',['პომიდორი','Tomato','Помидор'],'pc',20,1,'v','v'),
+car:fd('🥕',['სტაფილო','Carrot','Морковь'],'pc',30,0.6,'v','v'),
+avo:fd('🥑',['ავოკადო','Avocado','Авокадо'],'pc',240,4.5,'f','v'),
+oil:fd('🫒',['ზეითუნის ზეთი','Olive oil','Оливковое масло'],'tsp',40,0,'f','o',100,1,null,['ბოთლი 500 მლ','500 ml bottle','бутылка 500 мл']),
+nut:fd('🥜',['კაკალი','Walnuts','Грецкий орех'],'g',6.5,0.15,'f','f',200),
+hzl:fd('🌰',['თხილი','Hazelnuts','Фундук'],'g',6.3,0.15,'f','f',200),
+alm:fd('🌰',['ნუში','Almonds','Миндаль'],'g',5.8,0.21,'f','f',200),
+pnb:fd('🥜',['არაქისის კარაქი','Peanut butter','Арахисовая паста'],'g',6,0.25,'f','f',350),
+ses:fd('⚪',['სეზამი','Sesame','Кунжут'],'g',5.7,0.18,'f','f',100),
+ban:fd('🍌',['ბანანი','Banana','Банан'],'pc',105,1.3,'x','f'),
+app:fd('🍎',['ვაშლი','Apple','Яблоко'],'pc',80,0.3,'x','f'),
+pea:fd('🍐',['მსხალი','Pear','Груша'],'pc',100,0.6,'x','f'),
+kiw:fd('🥝',['კივი','Kiwi','Киви'],'pc',45,0.8,'x','f'),
+ber:fd('🫐',['კენკრა (გაყინული)','Berries (frozen)','Ягоды (замороженные)'],'g',0.55,0.007,'x','f',400),
+dch:fd('🍫',['შავი შოკოლადი','Dark chocolate','Тёмный шоколад'],'g',5.5,0.08,'x','o',100),
+tun:fd('🐟',['ტუნა საკუთარ წვენში','Tuna in water','Тунец в с/с'],'can',130,30,'p','m',1),
+cof:fd('☕',['ყავა','Coffee','Кофе'],'cup',5,0.3,'x','o',30,1,null,['შეკვრა 250 გ','250 g pack','пачка 250 г'])};
 const UN={g:[' გ',' g',' г'],pc:[' ც',' pcs',' шт'],can:[' ქილა',' can',' банка'],sl:[' ნაჭ',' slice',' ломт.'],tsp:[' ჩ.კ',' tsp',' ч.л.'],ml:[' მლ',' ml',' мл'],cup:[' ფინჯ.',' cup',' чашка'],kg:[' კგ',' kg',' кг'],l:[' ლ',' L',' л']};
 const un=u=>UN[u][li()];
 const nq=q=>q===0.5?'½':String(+q.toFixed(1));
 const fn=k=>tx(F[k].n);
 const amt=(k,q)=>nq(q)+un(F[k].u);
-const T=[['07:45',['საუზმე','Breakfast','Завтрак']],['11:00',['წახემსება','Snack','Перекус']],['13:30',['ლანჩი','Lunch','Обед']],['16:30',['წახემსება','Snack','Перекус']],['20:00',['ვახშამი','Dinner','Ужин']]];
+const T=(PROF==='kh'?['08:00','11:00','13:00','17:00','20:00']:['07:45','11:00','13:30','16:30','20:00']).map((h,i)=>[h,[['საუზმე','Breakfast','Завтрак'],['წახემსება','Snack','Перекус'],['ლანჩი','Lunch','Обед'],PROF==='kh'?['ვარჯიშის შემდეგ','After workout','После тренировки']:['წახემსება','Snack','Перекус'],['ვახშამი','Dinner','Ужин']][i]]);
 const M=s=>s.split(' ').map(x=>{const[k,q]=x.split(':');return[k,+q]});
-const BR=['egg:3 tvo:150 cuc:1 tom:1 brd:2 cof:1','oat:60 yog:200 ber:100 nut:20 cof:1','oml:3 bro:100 che:40 brd:2 cof:1','egg:3 avo:0.5 brd:2 tom:1 cof:1','oat:60 yog:200 app:1 hzl:20 cof:1','tvo:200 ber:100 nut:20 brd:1 cof:1'].map(M);
-const S1=['app:1 nut:25','mat:250 ban:1','kef:250 app:1','pea:1 che:40','kiw:2 hzl:25','yog:200 ber:50'].map(M);
-const LU=['ric:250 tun:1 bro:200 oil:1','tur:150 buc:200 car:1 bro:150 oil:1','chk:150 bul:200 bro:200 oil:1','bef:150 pot:250 sal:200 oil:1','fis:180 ric:250 bro:200 oil:1','chk:150 pot:250 sal:200 oil:1','tur:150 pas:80 bro:150 oil:1','bef:150 bul:200 sal:200 oil:1'].map(M);
-const PG=['ban:1 yog:200','ban:1 tvo:150','brd:2 tur:80 cuc:1'].map(M);
-const PR=['app:1 tvo:150','pea:1 nut:20'].map(M);
-const DI=['chk:150 pot:200 sal:200 oil:1','fis:180 pot:200 sal:200 oil:1','pas:70 chk:150 bro:150 oil:1','oml:3 sal:200 brd:2 oil:1','tur:150 buc:150 sal:200 oil:1','fis:180 bro:200 brd:2 oil:1','tvo:250 cuc:1 tom:1 brd:2','bef:150 bro:200 pot:200 oil:1'].map(M);
+// breakfasts, snacks, lunches, afternoon (gym / rest), dinners
+const BR=['egg:3 brd:2 avo:0.5 cuc:1 tom:1 cof:1','oat:70 yog:200 ber:100 alm:15 cof:1','oml:3 spn:50 che:30 brd:2 tom:1 cof:1','egg:3 buc:150 che:30 sal:100 oil:1 cof:1','oat:50 egg:2 yog:150 kiw:2 cof:1','tvo:150 ban:1 nut:20 brd:2 cof:1'].map(M);
+const S1=['app:1 alm:20','kef:250 ber:100','yog:150 kiw:1 alm:10','rck:2 pnb:15 ban:0.5','che:40 cuc:1 app:1','mat:250 hzl:15'].map(M);
+const LU=['chk:120 ric:250 bro:150 gpp:1 oil:1 ses:5','tur:120 buc:250 cau:150 sal:100 oil:1','bef:120 swp:300 sal:200 oil:2','slm:130 qui:250 bro:200','chk:120 pas:90 gpp:1 tom:1 oil:1','len:200 chk:80 ric:150 sal:200 oil:1','fis:160 pot:300 bro:150 oil:2','bef:120 bul:250 spn:100 sal:100 oil:1'].map(M);
+const PG=['ban:1 yog:150','rck:2 pnb:15 ban:1','tvo:120 ban:1 rck:1'].map(M);
+const PR=['app:1 tvo:100 nut:10','pea:1 yog:150'].map(M);
+const DI=['chk:110 sal:200 avo:0.5 brd:2','slm:120 bro:200 sal:150 pot:200','oml:3 bro:150 che:30 brd:2 avo:0.25','tur:110 swp:250 cau:150 oil:2','fis:150 qui:200 spn:100 oil:2','tvo:180 cuc:1 tom:1 brd:2 nut:20','chk:110 buc:200 sal:200 oil:2','bef:110 bro:200 pot:250 oil:1'].map(M);
+const BRK=['yog:250 ber:100 hzl:20 brd:1','tvo:150 ban:1 nut:15 brd:1','egg:2 avo:0.25 brd:1 cuc:1 tom:1 che:20'].map(M);
 const ANCHOR=new Date(2026,11,14);
 const mondayOf=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
 const cycleOf=d=>{const w=Math.round((mondayOf(d)-ANCHOR)/6048e5);return((w%4)+4)%4};
-const BRK=['yog:200 ber:100 hzl:20 brd:1 cof:1','tvo:150 ban:1 nut:20 brd:1 cof:1'].map(M);
 function planFor(ds,who){who=who||(PROF==='kh'?'kh':'tg');const d=new Date(ds+'T12:00'),w=cycleOf(d),i=(d.getDay()+6)%7,gym='ABC'.includes(WEEKS[who][i]);
 let m=[BR[(i+2*w)%6],S1[(i+w)%6],LU[(i*3+w*5)%8],gym?PG[(i+w)%3]:PR[(i+w)%2],DI[(i*5+w*3+1)%8]];
 if(who!=='kh')return m;
-// Khatia: no oats or tuna, ~80% portions, small daily sweet
-m=m.map((ml,mi)=>{if(mi===0&&ml.some(([k])=>k==='oat'))ml=BRK[(i+w)%2];
-return ml.map(([k,q])=>{if(k==='tun')return['chk',100];const u=F[k].u;
-if(u==='g'||u==='ml')return[k,Math.round(q*0.85/10)*10];if(k==='egg'||k==='oml')return[k,Math.max(2,q-1)];if(k==='brd')return[k,Math.min(q,1)];return[k,q]})});
+// Khatia: no oats, tuna or coffee; protein foods ×0.6, carbs and veg ×0.85, fats unchanged; a small daily sweet
+m=m.map((ml,mi)=>{if(mi===0&&ml.some(([k])=>k==='oat'))ml=BRK[(i+w)%3];
+return ml.filter(([k])=>k!=='cof').map(([k,q])=>{if(k==='tun')return['chk',90];if(k==='oat')return['rck',2];const u=F[k].u;
+if(u==='g'||u==='ml')return[k,Math.max(10,Math.round(q*(F[k].g==='p'?0.6:F[k].g==='f'?1:0.9)/10)*10)];if(k==='egg'||k==='oml')return[k,Math.max(2,q-1)];if(k==='brd')return[k,Math.min(q,1)];return[k,q]})});
 m[3]=m[3].concat([['dch',20]]);return m}
 const kcalOf=m=>Math.round(m.reduce((a,[k,q])=>a+q*F[k].k,0));
+const protOf=m=>Math.round(m.reduce((a,[k,q])=>a+q*F[k].pr,0));
 
 let fweek=0;
 const fdate=i=>{const d=mondayOf(new Date());d.setDate(d.getDate()+i+7*fweek);return iso(d)};
@@ -529,14 +550,16 @@ function setRec(d,r){const f=FM();f[d]=r;S.set('fm',f);qDay(d)}
 function weekSeg(el,v){el.innerHTML=[t('thisW'),t('nextW')].map((s,i)=>`<button class="${i===v?'on':''}" data-w="${i}">${s}</button>`).join('')}
 function renderF(){weekSeg($('fwk'),fweek);renderDays($('fdays'),fsel,i=>({A:'💪',B:'💪',C:'💪',K:'🚶',R:'·',Y:'🧘'}[WEEK[i]]));
 const d=fdate(fsel),rec=dayRec(d),pl=planFor(d);
-let pk=0,ek=0;pl.forEach((m,i)=>m.forEach(([k,q],j)=>{const c=q*F[k].k;pk+=c;if(rec.e[i+'-'+j])ek+=c}));pk=Math.round(pk);ek=Math.round(ek);
+let pk=0,ek=0,pp=0;pl.forEach((m,i)=>m.forEach(([k,q],j)=>{const c=q*F[k].k;pk+=c;pp+=q*F[k].pr;if(rec.e[i+'-'+j])ek+=c}));pk=Math.round(pk);ek=Math.round(ek);pp=Math.round(pp);
 const xk=rec.x.reduce((a,x)=>a+(+x.k||0),0);
-$('fsum').innerHTML=`<div><small>${t('ate')}</small><b>${ek+xk}</b><small>${t('kcal')}</small></div><div><small>${t('plan')}</small><b>${pk}</b><small>${t('kcal')}</small></div><div><small>${t('extra')}</small><b style="color:${xk?'var(--acc)':'inherit'}">${xk?'+'+xk:0}</b><small>${t('kcal')}</small></div>`;
+$('fsum').innerHTML=`<div><small>${t('ate')}</small><b>${ek+xk}</b><small>${xk?'+'+xk+' '+t('extra').toLowerCase():t('kcal')}</small></div><div><small>${t('plan')}</small><b>${pk}</b><small>${t('kcal')}</small></div><div><small>${t('prot')}</small><b>${pp} ${tx(UN.g).trim()}</b><small>${t('target')} ${PROF==='kh'?'80–100':'135–150'}</small></div>`;
+$('legend').innerHTML=[['p','lp'],['c','lc'],['f','lf'],['v','lv'],['x','lx']].map(([g,l])=>`<span><i class="gd g-${g}"></i>${t(l)}</span>`).join('')+`<p>${t('sleepNote')}</p>`;
+$('crb').classList.toggle('on',!!rec.cr);$('crb').textContent=(rec.cr?'✓ ':'')+t('cr');
 $('wlbl').textContent=`${t('water')} · ${(rec.w*.25).toFixed(2).replace(/\.?0+$/,'')||0} / 3 ${t('l')}`;
 $('wgl').innerHTML=Array.from({length:12},(_,i)=>`<span class="${i<rec.w?'on':''}">💧</span>`).join('');
 const now=new Date(),mins=now.getHours()*60+now.getMinutes();let ni=-1;if(d===today())ni=T.findIndex((_,i)=>{const n=T[i+1];const[h,m]=(n?n[0]:'23:59').split(':');return mins<+h*60+ +m});
 $('meals').innerHTML=pl.map((m,i)=>{const all=m.every((_,j)=>rec.e[i+'-'+j]);
-return `<div class="ml ${i===ni?'now':''}"><div class="h"><b>${T[i][0]}</b><span>${tx(T[i][1])}</span></div><div class="card"><div class="mh"><span class="kc">${kcalOf(m)} ${t('kcal')}</span><button class="all" data-all="${i}">${all?t('allDone'):t('all')}</button></div><div class="plate">${m.map(([k,q],j)=>`<button class="fd ${rec.e[i+'-'+j]?'ok':''}" data-e="${i}-${j}"><i>${F[k].e}</i>${RC[k]?`<span class="rcb" data-r="${k}">📖</span>`:''}<span>${esc(fn(k).split(' (')[0])}<br><b>${esc(amt(k,q))}</b></span></button>`).join('')}</div></div></div>`}).join('');
+return `<div class="ml ${i===ni?'now':''}"><div class="h"><b>${T[i][0]}</b><span>${tx(i===3&&PROF==='kh'&&!'ABC'.includes(WEEK[fsel])?T[1][1]:T[i][1])}</span></div><div class="card"><div class="mh"><span class="kc">${kcalOf(m)} ${t('kcal')} · ${protOf(m)}${tx(UN.g).trim()} ${t('prot').toLowerCase()}</span><button class="all" data-all="${i}">${all?t('allDone'):t('all')}</button></div><div class="plate">${m.map(([k,q],j)=>`<button class="fd ${rec.e[i+'-'+j]?'ok':''}" data-e="${i}-${j}"><span class="gd g-${F[k].g}"></span><i>${F[k].e}</i>${RC[k]?`<span class="rcb" data-r="${k}">📖</span>`:''}<span>${esc(fn(k).split(' (')[0])}<br><b>${esc(amt(k,q))}</b></span></button>`).join('')}</div></div></div>`}).join('');
 $('extras').innerHTML=rec.x.map((x,i)=>`<div class="fd ok"><button class="rm" data-rx="${i}" aria-label="✕">✕</button><i>${esc(x.i||'🍽')}</i><span>${esc(x.n)}<br><b>${esc(x.a||'')} · ${esc(x.k)}</b></span></div>`).join('');
 $('exk').textContent=xk?xk+' '+t('kcal'):'';$('rlist').textContent=tx(RT[4]);
 $('fcat').innerHTML=EXF.map((x,i)=>`<button data-c="${i}"><i>${x[0]}</i><span>${esc(tx(x[1]))}</span><small>${esc(tx(x[2]))} · ${x[3]}</small></button>`).join('')}
@@ -550,6 +573,7 @@ const b=e.target.closest('[data-e]');if(!b)return;rec.e[b.dataset.e]=!rec.e[b.da
 $('extras').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;const d=fdate(fsel),rec=dayRec(d);rec.x.splice(+b.dataset.rx,1);setRec(d,rec);renderF()});
 $('wp').addEventListener('click',()=>{const d=fdate(fsel),r=dayRec(d);r.w++;setRec(d,r);renderF()});
 $('wm').addEventListener('click',()=>{const d=fdate(fsel),r=dayRec(d);r.w=Math.max(0,r.w-1);setRec(d,r);renderF()});
+$('crb').addEventListener('click',()=>{const d=fdate(fsel),r=dayRec(d);r.cr=!r.cr;setRec(d,r);renderF()});
 $('addf').addEventListener('click',()=>{['fn','fk','fa'].forEach(i=>$(i).value='');$('shf').classList.add('on')});
 function addExtra(x){const d=fdate(fsel),r=dayRec(d);r.x.push(x);setRec(d,r);$('shf').classList.remove('on');renderF()}
 $('fcat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const x=EXF[+b.dataset.c];addExtra({i:x[0],n:x[1][0],a:x[2][0],k:x[3],t:hm(Date.now())})});
@@ -566,9 +590,9 @@ s:[['მოხარშული: გაფცქვენი, დაჭერ�
 ['Boiled: peel, cut, put into boiling salted water and cook 18–20 min until a knife slides in easily.','Mash: add 50 ml warm milk to the boiled potatoes and mash. No butter.','Oven: cut into wedges, toss with 1 tsp oil, bake at 200°C for 30–35 min.','Finish with dill.'],
 ['Варёный: очистите, нарежьте, опустите в кипящую подсоленную воду, варите 18–20 мин до мягкости.','Пюре: добавьте 50 мл тёплого молока и разомните. Без масла.','В духовке: нарежьте дольками, смешайте с 1 ч.л. масла, 200°C 30–35 мин.','Посыпьте укропом.']]},
 chk:{m:30,i:['ქათმის ფილე ≈200 გ (ნედლი) · 1 ჩ.კ. ზეთი · მარილი, პაპრიკა, ხმელი ოხრახუში','Chicken breast ≈200 g raw · 1 tsp oil · salt, paprika, dried herbs','Куриное филе ≈200 г сырого · 1 ч.л. масла · соль, паприка, сушёные травы'],
-s:[['ფილე გაასწორე ერთნაირ სისქეზე, მოზილე ზეთით და სუნელებით.','გამოაცხვე ღუმელში 190°C-ზე 20–25 წთ ან ორთქლზე 20 წთ.','5 წუთი დაასვენე და მერე დაჭერი, ასე წვნიანი დარჩება.','შეგიძლია 2–3 დღის მარაგი ერთად მოამზადო და მაცივარში შეინახო.'],
-['Flatten the fillet to an even thickness, rub with oil and spices.','Bake at 190°C for 20–25 min, or steam for 20 min.','Rest 5 min before slicing so it stays juicy.','You can cook 2–3 days ahead and keep it in the fridge.'],
-['Отбейте филе до равной толщины, натрите маслом и специями.','Запекайте при 190°C 20–25 мин или готовьте на пару 20 мин.','Дайте отдохнуть 5 мин, затем нарежьте — останется сочным.','Можно приготовить на 2–3 дня вперёд и хранить в холодильнике.']]},
+s:[['ფილე გაასწორე ერთნაირ სისქეზე, მოზილე ზეთით და სუნელებით.','გამოაცხვე ღუმელში 190°C-ზე 20–25 წთ ან ორთქლზე 20 წთ.','5 წუთი დაასვენე და მერე დაჭერი, ასე წვნიანი დარჩება.','ვოკის ვარიანტი: ნაჭრებად დაჭრილი ფილე 1 ჩ.კ. ზეთზე 6–7 წთ, დაამატე ბროკოლი, წიწაკა და სტაფილო, 5 წთ, ბოლოს სეზამი.','შეგიძლია 2–3 დღის მარაგი ერთად მოამზადო და მაცივარში შეინახო.'],
+['Flatten the fillet to an even thickness, rub with oil and spices.','Bake at 190°C for 20–25 min, or steam for 20 min.','Rest 5 min before slicing so it stays juicy.','Stir-fry option: diced fillet in 1 tsp oil for 6–7 min, add broccoli, pepper and carrot for 5 min, finish with sesame.','You can cook 2–3 days ahead and keep it in the fridge.'],
+['Отбейте филе до равной толщины, натрите маслом и специями.','Запекайте при 190°C 20–25 мин или готовьте на пару 20 мин.','Дайте отдохнуть 5 мин, затем нарежьте — останется сочным.','Вариант вок: кубики филе на 1 ч.л. масла 6–7 мин, добавьте брокколи, перец и морковь на 5 мин, в конце кунжут.','Можно приготовить на 2–3 дня вперёд и хранить в холодильнике.']]},
 tur:{m:30,i:['ინდაურის ფილე ≈200 გ (ნედლი) · სტაფილო · 1 ჩ.კ. ზეთი · მარილი, ქონდარი','Turkey breast ≈200 g raw · carrot · 1 tsp oil · salt, savory','Филе индейки ≈200 г сырого · морковь · 1 ч.л. масла · соль, чабер'],
 s:[['ფილე დაჭერი ნაჭრებად, მოზილე მარილით და ქონდრით.','შეფუთე ფოლგაში სტაფილოსთან ერთად და გამოაცხვე 190°C-ზე 25 წთ.','ან ჩააშუშე ქვაბში მცირე წყალზე, დახურული, 20 წთ.','80 გ წახემსებისთვის: თხლად დაჭერი და პურზე დადე.'],
 ['Cut the fillet into pieces, season with salt and savory.','Wrap in foil with carrot and bake at 190°C for 25 min.','Or simmer covered in a little water for 20 min.','For the 80 g snack: slice thinly and put on bread.'],
@@ -606,13 +630,33 @@ s:[['ჩადე კვერცხი მდუღარე წყალში
 ['Lower the eggs into boiling water.','Soft: 6–7 min. Hard: 9–10 min.','Put in cold water so they peel easily.'],
 ['Опустите яйца в кипящую воду.','Всмятку: 6–7 мин. Вкрутую: 9–10 мин.','Переложите в холодную воду — легче чистить.']]},
 oat:{m:7,i:['შვრია 60 გ · 200 მლ წყალი ან რძე · იოგურტი, კენკრა, თხილეული','Oats 60 g · 200 ml water or milk · yogurt, berries, nuts','Овсянка 60 г · 200 мл воды или молока · йогурт, ягоды, орехи'],
-s:[['ადუღე წყალი ან რძე, ჩაყარე შვრია.','ხარშე 4–5 წთ, ურიე.','გადმოდგი და დაამატე იოგურტი, კენკრა და დაჭრილი თხილეული. შაქრის გარეშე.'],
-['Bring water or milk to a boil, add the oats.','Cook 4–5 min, stirring.','Take off the heat and add yogurt, berries and chopped nuts. No sugar.'],
-['Доведите воду или молоко до кипения, всыпьте овсянку.','Варите 4–5 мин, помешивая.','Снимите с огня, добавьте йогурт, ягоды и орехи. Без сахара.']]},
+s:[['ფაფა: ადუღე წყალი ან რძე, ჩაყარე შვრია, ხარშე 4–5 წთ.','ზემოდან იოგურტი, კენკრა და თხილეული. შაქრის გარეშე.','ბლინები: 50 გ შვრია, 2 კვერცხი და ½ ბანანი ბლენდერში აურიე.','არამწველ ტაფაზე, ზეთის გარეშე, დაბალ ცეცხლზე თითო მხარეს 2 წთ. მიირთვი იოგურტით და კივით.'],
+['Porridge: bring water or milk to a boil, add oats, cook 4–5 min.','Top with yogurt, berries and nuts. No sugar.','Pancakes: blend 50 g oats, 2 eggs and ½ banana.','Cook on a non-stick pan with no oil, low heat, 2 min per side. Serve with yogurt and kiwi.'],
+['Каша: доведите воду или молоко до кипения, всыпьте овсянку, варите 4–5 мин.','Сверху йогурт, ягоды и орехи. Без сахара.','Панкейки: смешайте в блендере 50 г овсянки, 2 яйца и ½ банана.','Жарьте без масла на антипригарной сковороде, слабый огонь, по 2 мин с каждой стороны. Подавайте с йогуртом и киви.']]},
 bro:{m:12,i:['ბროკოლი, ყაბაყი, სტაფილო, მწვანე ლობიო (ახალი ან გაყინული) · მარილი · 1 ჩ.კ. ზეთი','Broccoli, zucchini, carrot, green beans (fresh or frozen) · salt · 1 tsp oil','Брокколи, кабачок, морковь, стручковая фасоль (свежие или замороженные) · соль · 1 ч.л. масла'],
 s:[['ბოსტნეული დაჭერი ერთნაირ ზომად.','მოამზადე ორთქლზე ან მოხარშე 5–7 წთ. გაყინული 8–10 წთ.','მოასხი 1 ჩ.კ. ზეთი და ცოტა მარილი.'],
 ['Cut the vegetables to the same size.','Steam or boil for 5–7 min; frozen for 8–10 min.','Drizzle 1 tsp oil and a pinch of salt.'],
 ['Нарежьте овощи одинаково.','Готовьте на пару или варите 5–7 мин; замороженные 8–10 мин.','Полейте 1 ч.л. масла, слегка посолите.']]},
+qui:{m:20,i:['ქინოა 70 გ მშრალი · წყალი 1:2 · მარილი','Quinoa 70 g dry · water 1:2 · salt','Киноа 70 г сухой · вода 1:2 · соль'],
+s:[['ქინოა საცერში კარგად ჩარეცხე, რომ სიმწარე მოშორდეს.','ჩაყარე მდუღარე მარილიან წყალში 1:2, ხარშე 15 წთ.','გადმოდგი, დაახურე და 5 წთ დაასვენე.'],
+['Rinse the quinoa well in a sieve to remove bitterness.','Add to boiling salted water, ratio 1:2, cook 15 min.','Take off the heat, cover and rest 5 min.'],
+['Хорошо промойте киноа в сите, чтобы убрать горечь.','Всыпьте в кипящую подсоленную воду 1:2, варите 15 мин.','Снимите с огня, накройте и оставьте на 5 мин.']]},
+swp:{m:35,i:['ტკბილი კარტოფილი 250–300 გ · 1 ჩ.კ. ზეთი · მარილი, პაპრიკა','Sweet potato 250–300 g · 1 tsp oil · salt, paprika','Батат 250–300 г · 1 ч.л. масла · соль, паприка'],
+s:[['გარეცხე და კანით დაჭერი ნაჭრებად.','აურიე ზეთში, მარილში და პაპრიკაში.','გამოაცხვე 200°C-ზე 25–30 წთ, შუაში ერთხელ გადაატრიალე. ან მოხარშე 15 წთ.'],
+['Wash and cut into wedges with the skin on.','Toss with oil, salt and paprika.','Bake at 200°C for 25–30 min, turning once. Or boil for 15 min.'],
+['Вымойте и нарежьте дольками с кожурой.','Смешайте с маслом, солью и паприкой.','Запекайте при 200°C 25–30 мин, перевернув один раз. Или варите 15 мин.']]},
+slm:{m:20,i:['ორაგულის სტეიკი ≈170 გ (ნედლი) · ლიმონი · კამა · მარილი','Salmon steak ≈170 g raw · lemon · dill · salt','Стейк лосося ≈170 г сырого · лимон · укроп · соль'],
+s:[['მოაყარე მარილი და კამა, ზემოდან ლიმონის ნაჭერი.','გამოაცხვე 200°C-ზე 12–15 წთ, ან არამწველ ტაფაზე ზეთის გარეშე 4 წთ თითო მხარეს.','მიირთვი ბროკოლისა და სალათის ფოთოლთან ერთად.'],
+['Season with salt and dill, top with a lemon slice.','Bake at 200°C for 12–15 min, or 4 min per side in a dry non-stick pan.','Serve with broccoli and lettuce.'],
+['Посолите, добавьте укроп, сверху долька лимона.','Запекайте при 200°C 12–15 мин или 4 мин с каждой стороны на сухой антипригарной сковороде.','Подавайте с брокколи и салатом.']]},
+len:{m:25,i:['წითელი ოსპი 80 გ მშრალი · სტაფილო · მარილი, ქონდარი','Red lentils 80 g dry · carrot · salt, savory','Красная чечевица 80 г сухой · морковь · соль, чабер'],
+s:[['ოსპი ჩარეცხე და 2–3 საათით ცივ წყალში დაალბე, ასე ნაკლებად აბერავს.','ჩაყარე წყალში 1:2.5, დაამატე დაჭრილი სტაფილო, ხარშე 15–20 წთ, სანამ არ დარბილდება.','მოაყარე მარილი და ქონდარი. მიირთვი ქათამთან და სალათთან ერთად. შებერილობისას პორცია შეამცირე.'],
+['Rinse the lentils and soak 2–3 h in cold water; this reduces bloating.','Cook in water 1:2.5 with chopped carrot for 15–20 min until soft.','Season with salt and savory. Serve with chicken and salad. Use a smaller portion if you feel bloated.'],
+['Промойте чечевицу и замочите на 2–3 ч — меньше вздутия.','Варите в воде 1:2,5 с морковью 15–20 мин до мягкости.','Посолите, добавьте чабер. Подавайте с курицей и салатом. При вздутии уменьшите порцию.']]},
+cau:{m:15,i:['ყვავილოვანი კომბოსტო 150 გ · მარილი · 1 ჩ.კ. ზეთი','Cauliflower 150 g · salt · 1 tsp oil','Цветная капуста 150 г · соль · 1 ч.л. масла'],
+s:[['დაშალე პატარა ყვავილებად და გარეცხე.','მოამზადე ორთქლზე 8–10 წთ, ან გამოაცხვე 200°C-ზე 20 წთ ზეთით.','მოაყარე მარილი და მწვანილი.'],
+['Break into small florets and wash.','Steam 8–10 min, or roast at 200°C for 20 min with oil.','Season with salt and herbs.'],
+['Разберите на соцветия и промойте.','Готовьте на пару 8–10 мин или запекайте при 200°C 20 мин с маслом.','Посолите, добавьте зелень.']]},
 tun:{m:5,i:['ტუნა საკუთარ წვენში 1 ქილა · ბრინჯი · ბოსტნეული','Tuna in water 1 can · rice · vegetables','Тунец в с/с 1 банка · рис · овощи'],
 s:[['ქილიდან წვენი გადაწურე.','აურიე თბილ ბრინჯს და ბოსტნეულს.','მოასხი 1 ჩ.კ. ზეთი. კარგია სამსახურში წასაღებად.'],
 ['Drain the can.','Mix with warm rice and vegetables.','Add 1 tsp oil. Good for a work lunch box.'],
@@ -651,7 +695,7 @@ let qt=null;function soon(){clearTimeout(qt);qt=setTimeout(flush,2500)}
 function qDay(d){const i=(new Date(d+'T12:00').getDay()+6)%7,rec=dayRec(d),items=[];
 planFor(d).forEach((m,mi)=>m.forEach(([k,q],j)=>{items.push({time:T[mi][0],meal:T[mi][1][0],item:F[k].n[0],amount:nq(q)+UN[F[k].u][0],kcal:Math.round(q*F[k].k),type:'plan',eaten:!!rec.e[mi+'-'+j]})}));
 rec.x.forEach(x=>items.push({time:x.t||'',meal:'დამატებით',item:x.n,amount:x.a||'',kcal:+x.k||0,type:'extra',eaten:true}));
-queue({type:'day',date:d,weekday:DNK[i],water:rec.w,items});soon()}
+queue({type:'day',date:d,weekday:DNK[i],water:rec.w,creatine:!!rec.cr,items});soon()}
 function qCustom(d){queue({type:'custom',date:d,rows:(CX()[d]||[]).map(c=>({n:c.n,kg:c.kg,r:c.r,s:c.s,m:c.m}))});soon()}
 let CFG=null;
 async function loadCfg(){try{const r=await fetch('config.json',{cache:'no-store'});const j0=await r.json();const j=PROF==='kh'?j0.khatia:(j0.tengo||j0);if(j&&j.url&&/^https:\/\/script\.google\.com\//.test(j.url)){CFG=j;S.set('cfg',j)}}catch(e){CFG=S.get('cfg',null)}}
